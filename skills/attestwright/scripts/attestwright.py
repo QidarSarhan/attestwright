@@ -726,6 +726,11 @@ def _verifier_path(openssl, root):
     return resolved
 
 
+def _normalize_verifier_output(output):
+    """Mask the per-run thread id that OpenSSL 3.5 prefixes to error-queue lines."""
+    return re.sub(rb"(?m)^[0-9A-Fa-f]{8,16}:error:", b"ERRORID:error:", output)
+
+
 def _run_verifier(executable, directory, environment):
     command = [
         str(executable), "pkeyutl", "-verify", "-pubin", "-inkey", "key.pem",
@@ -759,7 +764,7 @@ def _run_verifier(executable, directory, environment):
             if read_errors or len(output) > VERIFIER_OUTPUT_LIMIT:
                 raise VerifierError("Could not capture bounded OpenSSL output.")
             code = process.wait(timeout=max(0, deadline - time.monotonic()))
-            return code, bytes(output)
+            return code, _normalize_verifier_output(bytes(output))
         finally:
             if process.poll() is None:
                 process.kill()

@@ -192,6 +192,12 @@ class VerificationTests(unittest.TestCase):
                     self.assert_result(self.verify(), expected, reason)
                     self.assertEqual(runner.call_count, len(responses))
 
+    def test_verifier_output_normalizes_error_queue_ids(self):
+        first = b"4057C7A48B750000:error:030000EA:digital envelope routines:x\nSignature Verification Failure\n"
+        second = b"00A1B2C3D4E5F600:error:030000EA:digital envelope routines:x\nSignature Verification Failure\n"
+        self.assertEqual(aw._normalize_verifier_output(first), aw._normalize_verifier_output(second))
+        self.assertIn(b"Signature Verification Failure", aw._normalize_verifier_output(first))
+
     def test_external_signing_handoff(self):
         selected = os.environ.get("ATTESTWRIGHT_TEST_OPENSSL")
         if not selected:
