@@ -223,7 +223,9 @@ class VerificationTests(unittest.TestCase):
         self.write_claim(payload, signature, keyid="informational")
         (self.root / "public.pem").write_bytes(public_pem)
         self.assert_result(self.verify(executable=openssl), "VERIFIED", "VERIFIED")
-        changed_signature = signature[:5] + bytes([signature[5] ^ 1]) + signature[6:]
+        # Flip a bit in the S half: a flipped R half may not decode as a curve point,
+        # which OpenSSL reports with a different message than a plain mismatch.
+        changed_signature = signature[:40] + bytes([signature[40] ^ 1]) + signature[41:]
         self.write_claim(payload, changed_signature)
         self.assert_result(self.verify(executable=openssl), "TAMPERED", "SIGNATURE_MISMATCH")
         self.write_claim(payload, signature)
