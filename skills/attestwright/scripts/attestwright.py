@@ -731,6 +731,20 @@ def _normalize_verifier_output(output):
     return re.sub(rb"(?m)^[0-9A-Fa-f]{8,16}:error:", b"ERRORID:error:", output)
 
 
+def _verifier_result(code, output):
+    failure = any(
+        line.strip().lower() in (
+            b"signature verification failure", b"verification failure", b"signature mismatch",
+        )
+        for line in output.splitlines()
+    )
+    if code == 0 and not failure:
+        return True
+    if code == 1 and failure:
+        return False
+    return None
+
+
 def _run_verifier(executable, directory, environment):
     command = [
         str(executable), "pkeyutl", "-verify", "-pubin", "-inkey", "key.pem",
@@ -798,14 +812,12 @@ def _verify_signature(openssl, root, public_pem, message, signature):
             probe_key = _public_pem(_ED25519_SPKI + _PROBE_PUBLIC)
             positive = run(probe_key, b"\x72", _PROBE_SIGNATURE)
             negative = run(probe_key, b"\x73", _PROBE_SIGNATURE)
-            if positive[0] != 0 or negative[0] != 1 or negative[1] == positive[1]:
+            if _verifier_result(*positive) is not True or _verifier_result(*negative) is not False:
                 raise VerifierError("OpenSSL failed the Ed25519 reference checks.")
-            actual = run(public_pem, message, signature)
-            if actual == positive:
-                return True
-            if actual == negative:
-                return False
-            raise VerifierError("OpenSSL returned an unsupported verification result.")
+            actual = _verifier_result(*run(public_pem, message, signature))
+            if actual is None:
+                raise VerifierError("OpenSSL returned an unsupported verification result.")
+            return actual
     except VerifierError:
         raise
     except (OSError, ValueError, TypeError, RuntimeError, subprocess.TimeoutExpired):

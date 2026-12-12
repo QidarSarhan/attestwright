@@ -179,12 +179,21 @@ class VerificationTests(unittest.TestCase):
 
     def test_reference_probe_and_ambiguous_failure(self):
         self.write_claim(self.payload())
+        positive = (0, b"Signature Verified Successfully")
+        negative = (1, b"probe diagnostic\nSignature Verification Failure\n")
         with patch.object(aw, "_verifier_path", return_value=Path("unused")):
             for responses, expected, reason in (
                 ([(1, b"bad"), (1, b"bad")], "ERROR", "VERIFIER_ERROR"),
-                ([(0, b"yes"), (0, b"yes")], "ERROR", "VERIFIER_ERROR"),
-                ([(0, b"yes"), (1, b"no"), (1, b"other")], "ERROR", "VERIFIER_ERROR"),
-                ([(0, b"yes"), (1, b"no"), (1, b"no")], "TAMPERED", "SIGNATURE_MISMATCH"),
+                ([positive, positive], "ERROR", "VERIFIER_ERROR"),
+                ([positive, (1, b"provider initialization failed")], "ERROR", "VERIFIER_ERROR"),
+                ([positive, negative, (1, b"other")], "ERROR", "VERIFIER_ERROR"),
+                ([positive, negative, (2, negative[1])], "ERROR", "VERIFIER_ERROR"),
+                ([positive, negative, (0, negative[1])], "ERROR", "VERIFIER_ERROR"),
+                ([positive, negative, (1, b"other diagnostic\r\nSignature Verification Failure\r\n")],
+                 "TAMPERED", "SIGNATURE_MISMATCH"),
+                ([positive, negative, (1, b"Verification Failure\n")], "TAMPERED", "SIGNATURE_MISMATCH"),
+                ([positive, negative, (1, b"Signature Mismatch\n")], "TAMPERED", "SIGNATURE_MISMATCH"),
+                ([positive, negative, (0, b"alternate success output")], "VERIFIED", "VERIFIED"),
             ):
                 with self.subTest(responses=responses), patch.object(
                     aw, "_run_verifier", side_effect=responses,
@@ -229,8 +238,7 @@ class VerificationTests(unittest.TestCase):
         self.write_claim(payload, signature, keyid="informational")
         (self.root / "public.pem").write_bytes(public_pem)
         self.assert_result(self.verify(executable=openssl), "VERIFIED", "VERIFIED")
-        # Flip a bit in the S half: a flipped R half may not decode as a curve point,
-        # which OpenSSL reports with a different message than a plain mismatch.
+        # Flip a bit in the S half while preserving the encoded R point.
         changed_signature = signature[:40] + bytes([signature[40] ^ 1]) + signature[41:]
         self.write_claim(payload, changed_signature)
         self.assert_result(self.verify(executable=openssl), "TAMPERED", "SIGNATURE_MISMATCH")
