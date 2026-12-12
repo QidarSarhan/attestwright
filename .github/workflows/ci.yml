@@ -13,13 +13,17 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
+        python: ["3.11"]
+        include:
+          - os: macos-latest
+            python: "3.14"
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python }}
       - name: Select the Linux OpenSSL verifier
         if: runner.os == 'Linux'
         shell: bash
