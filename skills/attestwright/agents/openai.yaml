@@ -1,0 +1,6 @@
+interface:
+  display_name: "AttestWright"
+  short_description: "Review a release claim against signed test evidence"
+  default_prompt: "Use $attestwright to verify this claim."
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,31 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Select the Linux OpenSSL verifier
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          verifier=$(command -v openssl)
+          echo "ATTESTWRIGHT_TEST_OPENSSL=$verifier" >> "$GITHUB_ENV"
+      - run: python -I -W error -m unittest discover -s tests
+      - run: python -I tools/build.py --check
+      - run: python -I tools/build.py --dist

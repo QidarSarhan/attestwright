@@ -1,0 +1,24 @@
+{
+  "name": "attestwright",
+  "display_name": "AttestWright",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "short_description": "Review a release claim against signed test evidence",
+  "default_prompt": "Use $attestwright to verify this claim.",
+  "allow_implicit_invocation": false,
+  "keywords": ["release-review", "junit", "attestation", "dsse", "ed25519"],
+  "repo": "QidarSarhan/attestwright",
+  "facts": {
+    "scripts": {"value": 1, "label": "runtime script"}
+  },
+  "pipeline": [
+    {"title": "Collect", "detail": "Derive a JUnit summary and bind claim and artifact digests."},
+    {"title": "Embed", "detail": "Insert an externally signed envelope into a Markdown copy."},
+    {"title": "Verify", "detail": "Check the Ed25519 signature, bindings, and summary policy."}
+  ],
+  "limits": [
+    "UNPROVEN: CLI, interoperability, filesystem protections, and platform compatibility.",
+    "UNPROVEN: synthetic demo, packaging, and host installation.",
+    "The reviewer remains responsible for signer trust, report provenance, and claim wording."
+  ]
+}

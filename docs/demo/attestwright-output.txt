@@ -1,0 +1,9 @@
+UNPROVEN: Expected synthetic CLI output. No CLI output was captured.
+
+Intact stage, expected exit 0
+Synthetic demo | VERIFIED VERIFIED (claim demo-test)
+JUnit summary: total=1, passed=1, failed=0, errors=0, skipped=0
+
+Tampered stage, expected exit 1
+Synthetic demo | TAMPERED CLAIM_DIGEST_MISMATCH (claim demo-test)
+JUnit summary: total=1, passed=1, failed=0, errors=0, skipped=0
