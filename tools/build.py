@@ -184,7 +184,7 @@ def validate_metadata(files):
 
     changelog = read_source(Path("CHANGELOG.md")).decode("utf-8").splitlines()
     headings = [line for line in changelog if line.startswith("## ")]
-    if not headings or headings[0] != f"## {version} (unreleased)":
+    if not headings or headings[0] not in (f"## {version} (unreleased)", f"## {version} (initial release)"):
         raise BuildError("CHANGELOG.md version drift")
     script = files["scripts/attestwright.py"].decode("utf-8").splitlines()
     if [line for line in script if line.startswith("VERSION =")] != [f'VERSION = "{version}"']:

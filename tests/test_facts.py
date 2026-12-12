@@ -28,7 +28,7 @@ class ScaffoldMetadataTests(unittest.TestCase):
             [line for line in mapping if line.startswith("  version:")],
             [f'  version: "{manifest["version"]}"'],
         )
-        self.assertIn(f'## {manifest["version"]} (unreleased)', changelog.splitlines())
+        self.assertTrue(any(f'## {manifest["version"]} ({s})' in changelog.splitlines() for s in ("unreleased", "initial release")))
         self.assertIs(manifest["allow_implicit_invocation"], False)
         expected = ["interface:"]
         for field in ("display_name", "short_description", "default_prompt"):
