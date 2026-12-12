@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qidarsarhan.github.io/attestwright/sitemap.xml
