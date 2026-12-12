@@ -5,402 +5,354 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AttestWright — راجع ادعاءً بشأن إصدار بالاستناد إلى أدلة اختبار موقّعة</title>
 <meta name="description" content="راجع ادعاءً بشأن إصدار بالاستناد إلى أدلة اختبار موقّعة">
-<link rel="canonical" href="https://qidarsarhan.github.io/attestwright/ar/">
-<link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/attestwright/">
-<link rel="alternate" hreflang="ar" href="https://qidarsarhan.github.io/attestwright/ar/">
-<link rel="alternate" hreflang="x-default" href="https://qidarsarhan.github.io/attestwright/">
+
+
+
+
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AttestWright — راجع ادعاءً بشأن إصدار بالاستناد إلى أدلة اختبار موقّعة">
 <meta property="og:description" content="راجع ادعاءً بشأن إصدار بالاستناد إلى أدلة اختبار موقّعة">
-<meta property="og:url" content="https://qidarsarhan.github.io/attestwright/ar/">
-<meta property="og:image" content="https://qidarsarhan.github.io/attestwright/og.png">
+
+
 <meta property="og:image:alt" content="AttestWright">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<style>
-:root {
-  color-scheme:light;
-  --ground:#F4F7FC; --paper:#FFFFFF; --ice:#DCE8FA; --ink:#17233E;
-  --muted:#425473; --cobalt:#253D91; --rule:#63769A;
-  font-family:system-ui,sans-serif;
-}
-:root[dir="rtl"] { font-family:Tahoma,system-ui,sans-serif; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--ground); color:var(--ink); line-height:1.65; }
-[hidden] { display:none !important; }
-a { color:var(--cobalt); text-underline-offset:.22em; }
-:focus-visible { outline:3px solid var(--cobalt); outline-offset:4px; }
-.wrap { width:min(72rem,calc(100% - 2rem)); margin-inline:auto; }
-.skip { position:absolute; z-index:1; inset-inline-start:1rem; inset-block-start:.5rem; background:var(--paper); padding:.55rem; }
-.skip:not(:focus) { clip-path:inset(50%); }
-.mast,.native-footer { border-block-end:1px solid var(--rule); }
-.mast nav,.brand,.links,.actions,.footer-inner { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.25rem; }
-.mast nav,.footer-inner { justify-content:space-between; padding-block:.8rem; }
-.brand { color:var(--ink); font-weight:750; text-decoration:none; gap:.65rem; }
-.links a,.brand,.footer-inner a { min-block-size:2.75rem; display:inline-flex; align-items:center; }
-.hero { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:clamp(1rem,5vw,5rem); align-items:center; padding-block:clamp(2rem,6vw,5rem); }
-h1,h2,p,figure { margin:0; }
-h1 { font-size:clamp(2.45rem,5.2vw,5rem); line-height:1.04; letter-spacing:-.05em; margin-block:.22em .38em; }
-[dir="rtl"] h1 { letter-spacing:normal; line-height:1.25; }
-h2 { font-size:clamp(1.55rem,3.4vw,2.35rem); line-height:1.25; }
-.release { color:var(--cobalt); font-weight:750; }
-.lead { color:var(--muted); max-inline-size:55ch; }
-.actions { margin-block-start:1.25rem; }
-.button { padding:.6rem .9rem; font-weight:700; }
-.button.primary { background:var(--cobalt); color:var(--paper); text-decoration:none; }
-.button.primary:hover { text-decoration:underline; }
-.plate { padding:1rem; background:var(--ice); border:1px solid var(--rule); }
-.plate svg { display:block; width:100%; max-block-size:18rem; }
-.content { padding-block-end:2.5rem; }
-.demo { background:var(--ice); border:1px solid var(--rule); padding:clamp(1rem,4vw,2.5rem); }
-.demo h2,.demo p,.guide p + p { margin-block-end:.65rem; }
-.results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; margin-block:1rem .75rem; }
-.results div { background:var(--paper); border:1px solid var(--rule); padding:.8rem; }
-.results dt { color:var(--muted); }
-.results dd { margin:0; font-weight:750; }
-code { font-family:ui-monospace,Consolas,monospace; overflow-wrap:anywhere; }
-summary { cursor:pointer; padding-block:.5rem; color:var(--cobalt); font-weight:700; }
-pre { background:var(--paper); border-inline-start:3px solid var(--cobalt); padding:.65rem; margin-block:.5rem; white-space:pre-wrap; text-align:left; }
-.guide { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.65fr); gap:1rem 2rem; padding-block:clamp(1.25rem,4vw,2.75rem); }
-.guide + .guide { border-block-start:1px solid var(--rule); }
-.guide p { margin-block-end:.65rem; }
-.guide ol { margin-block:.6rem; padding-inline-start:1.5rem; }
-.native-footer { border:0; border-block-start:1px solid var(--rule); color:var(--muted); }
-@media (max-width:44rem) { .hero,.guide { grid-template-columns:1fr; } .plate { inline-size:min(100%,26rem); } }
-@media (max-width:32rem) { .results { grid-template-columns:1fr; } }
-@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
-</style>
-<style data-community-style>
-:root {
-      --c1: #38bdf8; /* لون التمييز الأساسي (Sky 400 - تباين ~11:1 على #0b0f17) */
-      --c2: #34d399; /* لون التمييز الثانوي (Emerald 400 - تباين ~11.2:1 على #0b0f17) */
-      --bg: #0b0f17; /* الخلفية الداكنة المطلوبة */
-      --surface: #121824; /* مساحة البطاقات المرتفعة */
-      --surface-hover: #192233; /* خلفية البطاقة عند التحويم */
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(56, 189, 248, 0.35);
-      --text-primary: #f8fafc; /* سطوع 0.95 - تباين > 18:1 على #0b0f17 */
-      --text-secondary: #e2e8f0; /* تباين > 14:1 على #0b0f17 */
-      --text-muted: #94a3b8; /* تباين > 6.5:1 على #0b0f17 و > 5.5:1 على البطاقة */
-      --warning-bg: rgba(245, 158, 11, 0.12);
-      --warning-border: rgba(245, 158, 11, 0.3);
-      --warning-text: #fcd34d; /* تباين > 13:1 على #0b0f17 وخلفية التحذير */
-      --focus-ring: #34d399;
-      --radius-lg: 1rem;
-      --radius-md: 0.625rem;
-      --radius-sm: 0.375rem;
-    }
 
-    /* ------------------------------------------------------------
-       Community Section (Logical CSS Properties for LTR & RTL)
-       ------------------------------------------------------------ */
-    #community {
-      inline-size: 100%;
-      max-inline-size: 1100px;
-      margin-inline: auto;
-      padding-block: 2rem;
-    }
 
-    .community-header {
-      text-align: center;
-      margin-block-end: 2.75rem;
-      max-inline-size: 680px;
-      margin-inline: auto;
-    }
 
-    .community-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding-block: 0.25rem;
-      padding-inline: 0.75rem;
-      border-radius: 9999px;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--c1);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      margin-block-end: 0.875rem;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
 
-    .community-title {
-      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.25;
-      margin-block-end: 0.75rem;
-      letter-spacing: -0.01em;
-    }
 
-    .community-subtitle {
-      font-size: 1.0625rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
 
-    /* بطاقتان جنباً إلى جنب، مكدستان عمودياً على الشاشات الصغيرة (< 768px) */
-    .community-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-      gap: 1.75rem;
-      align-items: stretch;
-    }
+<style>:root{color-scheme:light dark;--paper:#FFF7EC;--ink:#302231;--primary:#682344;--accent:#824018;--success:#22583E;--error:#8A292D;--line:#684951;--shadow:3px 3px 0 #351A2E;--type-display:Georgia, 'Times New Roman', serif;--type-body:system-ui, 'Segoe UI', sans-serif;--type-arabic:Tahoma, 'Segoe UI', Arial, sans-serif;--type-data:ui-monospace, Consolas, 'Courier New', monospace;--type-displayWeight:700;--type-displayTracking:-0.035em;--type-displayNumerals:oldstyle-nums proportional-nums;--type-dataNumerals:tabular-nums lining-nums;--surface:0px;--control:0px;--ease:cubic-bezier(.2,.72,.22,1);--reveal:linear;--hero-duration:960ms;--interaction:140ms}
+@media(prefers-color-scheme:dark){:root{--paper:#241823;--ink:#FFF0DB;--primary:#F4A9C8;--accent:#FFBD89;--success:#A4DABB;--error:#FFADA9;--line:#CDAEBA;--shadow:none}}
 
-    .community-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
-    }
-
-    .community-card:hover {
-      border-color: var(--border-hover);
-      box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.6);
-    }
-
-    .card-head {
-      margin-block-end: 1.5rem;
-    }
-
-    .card-title-row {
-      display: flex;
-      align-items: center;
-      gap: 0.875rem;
-      margin-block-end: 0.75rem;
-    }
-
-    .card-icon {
-      inline-size: 2.75rem;
-      block-size: 2.75rem;
-      border-radius: var(--radius-md);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .card-icon.contribute {
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--c1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-
-    .card-icon.support {
-      background: rgba(52, 211, 153, 0.12);
-      color: var(--c2);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-    }
-
-    .card-icon svg {
-      inline-size: 1.375rem;
-      block-size: 1.375rem;
-    }
-
-    .card-title {
-      font-size: 1.375rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .card-summary {
-      font-size: 0.9375rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    /* قائمة الروابط */
-    .community-links {
-      list-style: none; padding: 0; margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.625rem;
-    }
-
-    /* هدف اللمس التفاعلي: حجم لا يقل عن 44px */
-    .community-link-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      min-block-size: 44px;
-      min-inline-size: 44px;
-      padding-block: 0.625rem;
-      padding-inline: 0.875rem;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.9375rem;
-      font-weight: 500;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .community-link-btn:hover {
-      background: var(--surface-hover);
-      border-color: rgba(255, 255, 255, 0.15);
-      color: #ffffff;
-    }
-
-    /* حلقات التركيز المرئية */
-    .community-link-btn:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 2px;
-      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
-    }
-
-    .link-inner-left {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex: 1;
-    }
-
-    .link-symbol {
-      inline-size: 1.25rem;
-      block-size: 1.25rem;
-      flex-shrink: 0;
-      color: var(--c1);
-    }
-
-    .community-card:nth-child(2) .link-symbol {
-      color: var(--c2);
-    }
-
-    .link-text {
-      color: inherit;
-    }
-
-    .link-badge {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-inline-start: auto;
-      padding-inline: 0.5rem;
-      padding-block: 0.125rem;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .link-chevron {
-      inline-size: 1rem;
-      block-size: 1rem;
-      flex-shrink: 0;
-      opacity: 0.6;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-      transform: scaleX(-1);
-    }
-
-    .community-link-btn:hover .link-chevron {
-      opacity: 1;
-      transform: translate(-2px, -2px) scaleX(-1);
-    }
-
-    /* صندوق تنبيه أمان العملات المشفرة */
-    .crypto-notice {
-      margin-block-start: 1.25rem;
-      padding-block: 0.75rem;
-      padding-inline: 0.875rem;
-      border-radius: var(--radius-md);
-      background: var(--warning-bg);
-      border: 1px solid var(--warning-border);
-      display: flex;
-      align-items: flex-start;
-      gap: 0.625rem;
-      color: var(--warning-text);
-      font-size: 0.8125rem;
-      line-height: 1.5;
-    }
-
-    .crypto-notice svg {
-      inline-size: 1.125rem;
-      block-size: 1.125rem;
-      flex-shrink: 0;
-      margin-block-start: 0.125rem;
-    }
-
-    .crypto-notice strong {
-      font-weight: 700;
-    }
-
-    /* ------------------------------------------------------------
-       إخفاء الروابط الفارغة عبر السمة data-empty
-       توثيق: إضافة 'data-empty' أو 'data-empty="true"'
-       إلى عنصر <a> أو <li> الأب يؤدي إلى إخفاء الرابط تلقائياً
-       في حال لم تكن القيمة محددة أو كانت فارغة.
-       ------------------------------------------------------------ */
-    [data-empty],
-    [data-empty="true"],
-    li:has(> [data-empty]),
-    li:has(> [data-empty="true"]) {
-      display: none !important;
-    }
-
-    /* ------------------------------------------------------------
-       إمكانية الوصول: تقليل الحركة للمستخدمين (prefers-reduced-motion)
-       ------------------------------------------------------------ */
-    @media (prefers-reduced-motion: reduce) {
-      }
-</style>
-<style data-mk-mission-style>
-section.mk-mission{inline-size:min(72rem,calc(100% - 3rem));margin:4rem auto 0;padding:2.5rem 0 0;border-block-start:1px solid color-mix(in srgb,currentColor 18%,transparent)}
-.mk-mission .mk-m-tag{font-family:inherit;margin:0 0 1.2rem;font-size:clamp(1.5rem,3.2vw,2.4rem);line-height:1.2;font-weight:800}
-.mk-mission .mk-m-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.5rem 2.5rem}
-.mk-mission h2{font-family:inherit;font-weight:700;margin:0 0 .4rem;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;opacity:.65}
-.mk-mission:lang(ar) h2{letter-spacing:0;text-transform:none;font-size:.9rem}
-.mk-mission p{margin:0;line-height:1.6;opacity:.88}
-.mk-mission .mk-m-vals{margin-block-start:1.5rem;opacity:.7;font-size:.9rem}
-</style>
-<style data-mk>/* OmniMesh motion kit: scroll reveal, 3D tilt, hero intro, scene canvas. No dependencies. */
-.mk-progress{position:fixed;inset-block-start:0;inset-inline-start:0;inline-size:100%;block-size:3px;z-index:60;pointer-events:none;background:var(--mk-c1,#f5a524);transform-origin:0 50%;transform:scaleX(var(--mk-p,0))}
-html[dir=rtl] .mk-progress{transform-origin:100% 50%}
-.mk-scene{position:absolute;inset:0;inline-size:100%;block-size:100%;z-index:-1;pointer-events:none;display:block}
-.mk-scene-fallback{display:block;inline-size:100%;block-size:100%;background:radial-gradient(ellipse at 70% 50%,var(--mk-glow),transparent 55%)}
-.mk-hero{position:relative;isolation:isolate}
-.mk-rv{opacity:0;transform:translate3d(0,14px,0);transition:opacity .4s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1);transition-delay:var(--mk-d,0s);will-change:opacity,transform}
-.mk-rv.mk-in{opacity:1;transform:none}
-.mk-tilt.mk-in.mk-done{transition:transform .2s ease-out,box-shadow .25s ease-out,opacity .3s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0)}
-.mk-tilt.mk-in.mk-done:hover{box-shadow:0 26px 50px -24px var(--mk-glow,rgba(0,0,0,.55))}
-@keyframes mk-rise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
-.mk-hi{animation:mk-rise .5s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--mk-d,0s)}
-.mk-shine{position:relative;overflow:hidden}
-.mk-shine::after{content:"";position:absolute;inset-block:0;inline-size:40%;inset-inline-start:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:inset-inline-start .7s ease;pointer-events:none}
-.mk-shine:hover::after{inset-inline-start:120%}
-@media (prefers-reduced-motion:reduce){.mk-rv,.mk-hi{opacity:1!important;transform:none!important;animation:none!important;transition:none!important;filter:none!important}.mk-tilt{transform:none!important;transition:none!important}.mk-progress{display:none}.mk-shine::after{display:none}}
-</style>
-<!--mkf--><link rel="stylesheet" href="../mkf/features.css"><script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash)document.documentElement.classList.add('mkf-tw')}catch(e){}</script><!--/mkf--></head>
-<body id="top" data-repo-owner="QidarSarhan">
+*{box-sizing:border-box} [hidden]{display:none!important}
+html{background:var(--paper);color:var(--ink)} body{margin:0;font:1rem/1.55 var(--type-body);overflow-wrap:anywhere}
+a{color:var(--primary);text-underline-offset:.2em} :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap, .site-footer{width:min(100% - 2rem,72rem);margin-inline:auto}.skip{position:absolute;inset-inline-start:1rem;top:-8rem;background:var(--paper);z-index:2}.skip:focus{top:1rem}
+.mast{border-block-end:1px solid var(--line)}.mast nav,.links,.actions,.controls{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}.mast nav{justify-content:space-between;padding-block:.75rem}.brand img{display:block;max-width:55vw;width:12rem;height:auto}
+.links a,.button,button,select,summary{min-block-size:44px}.links a,.button,button,summary{padding:.55rem .8rem}
+.button,button, input:not([type=checkbox]):not([type=radio]),select,textarea{font:inherit;border:1px solid var(--primary);border-radius:var(--control);background:var(--paper);color:var(--primary)}
+.button,button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-weight:700;text-decoration:none}
+.primary,button[aria-pressed=true]{background:var(--primary);color:var(--paper)} summary{cursor:pointer;font-weight:700;color:var(--primary)}
+h1,h2,h3{font-family:var(--type-display);font-weight:var(--type-displayWeight);letter-spacing:var(--type-displayTracking);font-variant-numeric:var(--type-displayNumerals);line-height:1.13}
+h1{font-size:clamp(2.4rem,5.9vw,5.15rem);margin:.15em 0}h2{font-size:clamp(1.65rem,3vw,2.55rem);margin-block:0 .65em}
+:lang(ar) :is(h1,h2,h3),html[lang=ar] body{font-family:var(--type-arabic);letter-spacing:normal;line-height:1.5}
+code,pre,[data-value]{font-family:var(--type-data);font-variant-numeric:var(--type-dataNumerals);direction:ltr;unicode-bidi:isolate}pre{white-space:pre-wrap;overflow-wrap:anywhere;border-inline-start:3px solid var(--primary);padding:.7rem;margin-block:.5rem;text-align:start}
+.hero{padding-block:clamp(1.75rem,5vw,4rem);border-block-end:2px solid var(--primary)}.hero>*{min-width:0}
+.lead{font-size:1.15rem;max-width:55ch}.stage{margin:0;border-block:2px solid var(--line)}.stage svg text{font-family:var(--type-body)} :lang(ar) .stage svg text{font-family:var(--type-arabic);direction:ltr} .stage svg{display:block;width:100%;height:auto}.guide{fill:none;stroke:var(--line);stroke-width:2}
+.hero-replay{margin-block:.5rem}
+.content>section{margin-block:clamp(2rem,5vw,4rem);scroll-margin-block-start:1rem}
+.strategy-grid,.stages,.pair,.review-scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+article,.review-box,.board,.pair>div,.scope-key{border:1px solid var(--line);padding:1rem;border-radius:var(--surface);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{padding:.5rem;border:1px solid var(--line);text-align:start;vertical-align:top}caption{text-align:start;padding:.5rem 0}
+mark{background:none;color:var(--error);text-decoration:underline;text-decoration-thickness:.15em;text-underline-offset:.13em}
+[data-difference]{outline:2px solid var(--accent);outline-offset:-3px;color:var(--accent)}
+fieldset{margin:1rem 0;padding:1rem;min-inline-size:0;border:1px solid var(--line)}
+fieldset label,.practice label{display:block;padding:.35rem 0}input,select,textarea{max-inline-size:100%;min-block-size:44px}input[type=checkbox],input[type=radio]{min-block-size:0;accent-color:var(--primary)}
+.practice{margin-block:1.2rem}.practice input{display:block;width:min(100%,30rem)}.practice pre{min-block-size:4rem}
+.site-footer{border-block-start:1px solid var(--line);font-size:.9rem;padding-block:1rem 2rem}.site-footer small{display:block}
+.sr,.mkf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#blue-ocean{--blue-ocean-ink:var(--ink);--blue-ocean-surface:var(--paper);outline:1px solid var(--line)}
+#blue-ocean .bo-card{--bo-line:var(--line);--bo-tint:var(--paper);border-radius:var(--surface);box-shadow:var(--shadow)}
+#blue-ocean .bo-primary{color:var(--primary)} #blue-ocean .bo-axis{--bo-line:var(--line)} #blue-ocean .bo-label{font-family:var(--type-body)}
+.arcade{padding-block:2rem}.arcade h1{font-size:clamp(2.3rem,6vw,4.5rem)}.clock{font-variant-numeric:tabular-nums}.board{margin-block:1rem}.board legend{font-weight:700}.board label{display:flex;align-items:center;min-height:44px;gap:.5rem}.board select{display:block;width:100%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero-replay{display:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:1.5rem}.hero h1{max-width:13ch}.proof-rail{margin:1rem 0}.proof-rail div{border-block-start:1px solid var(--line);padding:.45rem 0}.proof-rail dt{font-weight:700}.proof-rail dd{margin:0}.strategy-grid article{border-width:2px 0 0}@media(max-width:50rem){.hero{grid-template-columns:minmax(0,1fr)}}
+.stage.playing .slug{animation:seat .62s var(--ease) both}.stage.playing .tick{animation:resolve .14s var(--reveal) both}.stage.playing .a{animation-delay:.62s}.stage.playing .b{animation-delay:.72s}.stage.playing .c{animation-delay:.82s}@keyframes seat{0%,29%{transform:translateY(-34px)}100%{transform:translateY(0)}}@keyframes resolve{from{opacity:0}to{opacity:1}}</style><style>@media(prefers-color-scheme:dark){.brand img{background:#FFF7EC}}</style><link rel="stylesheet" href="../attestwright-v5.css"><link rel="canonical" href="https://qidarsarhan.github.io/attestwright/ar/">
+<meta property="og:url" content="https://qidarsarhan.github.io/attestwright/ar/">
+<link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/attestwright/">
+<link rel="alternate" hreflang="ar" href="https://qidarsarhan.github.io/attestwright/ar/">
+<link rel="alternate" hreflang="x-default" href="https://qidarsarhan.github.io/attestwright/">
+<meta property="og:image" content="https://qidarsarhan.github.io/attestwright/social-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://qidarsarhan.github.io/attestwright/social-card.svg">
+</head>
+<body id="top">
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
 <header class="mast">
   <nav class="wrap" aria-label="التنقّل الرئيسي">
-    <a class="brand" href="#top"><img src="../logo.svg" width="36" height="36" alt=""><bdi lang="en">AttestWright</bdi></a>
-    <div class="links"><a href="#demo">عرض ببيانات اصطناعية</a><a href="#limits">الحدود</a><a href="../index.html" hreflang="en" lang="en" dir="ltr">English</a></div>
+    <a class="brand" href="#top"><img src="../wordmark.svg" alt="AttestWright"></a>
+    <div class="links"><a href="#try">جرّب المثال في المتصفح</a><a href="#strategy">آلية العمل</a><a href="#limits">الحدود</a><a href="../index.html" hreflang="en" lang="en" dir="ltr">English</a></div>
   </nav>
 </header>
 <main id="main" tabindex="-1" class="wrap">
   <header class="hero">
     <div>
-      <p class="release"><bdi dir="ltr">0.1.0</bdi> · لم يُنشر بعد</p>
+      <p class="release"><bdi dir="ltr">v0.1.0</bdi></p>
       <h1>راجع ادعاءً بشأن إصدار بالاستناد إلى أدلة اختبار موقّعة</h1>
       <p class="lead">يتحقّق <bdi lang="en">AttestWright</bdi> من ادعاء محدّد بعلامة في الإصدار بمطابقته مع ملخّص <bdi lang="en">JUnit</bdi> موقّع وملفّ يختاره المراجع.</p>
-      <div class="actions"><a class="button primary" href="#demo">عرض ببيانات اصطناعية</a><a class="button" href="#verify">التحقّق من ادعاء</a></div>
-    </div>
-    <figure class="plate" aria-hidden="true"><svg viewBox="0 0 360 250" focusable="false" aria-hidden="true">
-<path d="M0 125h360M180 0v250" stroke="#63769A" stroke-dasharray="2 6"/>
-<path d="M107 188 47 125l60-63h111l60 63-60 63Z" fill="#FFFFFF" stroke="#63769A" stroke-width="2"/>
-<path d="M142 188 82 125l60-63h111l60 63-60 63Z" fill="#DCE8FA" stroke="#253D91" stroke-width="2"/>
-<g transform="translate(120 65) scale(7.5)"><path d="M1 8 8 1l7 7-7 7Z" fill="#253D91"/><path d="m4 8 3 3 5-5-1.5-1.5L7 8 5.5 6.5Z" fill="#FFFFFF"/></g>
-<path d="M10 22h35m-35 8h20m285 190h35m-20 8h20" stroke="#63769A" stroke-width="2"/>
-</svg></figure>
+      <div class="actions"><a class="button primary" href="#try">افتح العرض في المتصفّح</a><a class="button" href="#verify">اقرأ خطوات سطر الأوامر</a></div><dl class="proof-rail"><div><dt>الادعاء</dt><dd>لا يعرض تقرير الاختبار الاصطناعي أي إخفاقات.</dd></div><div><dt>الملخّص الموقّع</dt><dd>ملخّص اختبارات JUnit</dd></div><div><dt>الملف المختار</dt><dd>ملف الإصدار الذي يختاره المراجع</dd></div></dl><p>أنت تقرّر ما إذا كانت الأدلة تسند الصياغة.</p></div><div><figure class="stage"><svg viewBox="0 0 540 380" role="img" aria-labelledby="scene-title"><title id="scene-title">يستقر شريط الادعاء بجوار مسار الأدلة.</title><path class="guide" d="M42 64h38m-19-19v38m411 235h38m-19-19v38M105 301h337M105 77h337"/><path fill="var(--primary)" d="M96 102h199v12H108v135H96zm345 42h12v119H161v-12h280z"/><g class="slug"><rect x="132" y="134" width="187" height="94" fill="var(--primary)"/><text x="152" y="172" fill="var(--paper)" font-size="24">شريط الادعاء</text><path d="M152 193h108" stroke="var(--paper)" stroke-width="3"/></g><path class="guide" d="M344 136h78m-78 42h78m-78 42h78"/><g stroke="var(--accent)" stroke-width="6"><path class="tick a" d="M345 139v-11"/><path class="tick b" d="M345 181v-11"/><path class="tick c" d="M345 223v-11"/></g><text x="106" y="327" fill="var(--ink)" font-size="18">ورقة مراجعة توضيحية</text></svg></figure><button type="button" class="hero-replay" hidden>أعد عرض الرسم</button></div>
   </header>
+<aside id="works-with" aria-labelledby="works-with-title" style="border-block:1px solid currentColor;padding-block:.65rem;margin-block:1rem">
+  <h2 id="works-with-title">مسار العمل مع <bdi>MirroredRelease</bdi></h2>
+  <p>قدّم إلى AttestWright الملف المختار، ومستند Markdown الذي يتضمّن الادعاء المحدّد وغلاف DSSE المضمّن، والمفتاح العام.</p>
+</aside>
   <div class="content">
+<section id="try" aria-labelledby="try-title"><h2 id="try-title">تعديل الادعاء يغيّر النتيجة</h2><p>عيّنة في المتصفّح · النتائج المتوقّعة</p><p>اختر عيّنة، ثم راجع قيمها والنتيجة المتوقّعة.</p><div class="controls" id="sample-controls" hidden><button type="button" data-sample="0" aria-pressed="false">الادعاء الأصلي</button><button type="button" data-sample="1" aria-pressed="true">الادعاء المعدّل</button></div><pre tabindex="0" lang="en" dir="ltr" id="claim">The synthetic test report shows <mark>complete coverage</mark>.</pre><p>ملخّص JUnit الموقّع · الملف المختار</p><div class="pair"><div><strong>بصمة العيّنة في البيان الموقّع</strong><p><code>ff19a4b6159fd2da3693cefb1765d786bcd65776bf4ea5a62fca543d1c6928a0</code></p></div><div><strong>البصمة المحسوبة مسبقًا للادعاء المختار</strong><p><code id="candidate">1b35af33bf169087e2b2ace0128630eb32cede389670cee0dd8bbb3e98f60fe4</code></p></div></div><p id="fixture-status" role="status"><bdi dir="ltr">TAMPERED / CLAIM_DIGEST_MISMATCH</bdi> · تغيّر الادعاء، وظلّ الملخّص الموقّع والملف المختار ثابتين. راجع ما إذا كان الملخّص يسند الصياغة.</p><noscript><p>النتيجة المتوقّعة للادعاء الأصلي · <bdi dir="ltr">VERIFIED</bdi> · بصمة الادعاء تطابق البصمة في البيان الموقّع.</p></noscript><p>يعرض المتصفّح بصمات العيّنات المحسوبة مسبقًا والنتائج المتوقّعة. شغّل أداة سطر الأوامر للتحقّق من الادعاء الموقّع بالمفتاح المقدّم.</p><details><summary>ما نطاق نتيجة VERIFIED؟</summary><p>التوقيع بالمفتاح المقدّم ونص الادعاء ومحتوى الملف وسياسة الملخّص.</p><details class="scope-key"><summary>من يقرّر الثقة بالمفتاح؟</summary><p><code>Ed25519</code> · المفتاح العام المقدّم</p><pre tabindex="0" dir="ltr" lang="en">-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEA/ccmSefrwvbLLuTANntJq/MpOap4LneSBj6CcdX/Kqo=
+-----END PUBLIC KEY-----</pre><div class="review-scope"><div><strong>نطاق أداة التحقّق</strong><p>التوقيع والادعاء والملف وسياسة الملخّص.</p></div><div><strong>ما يراجعه المستخدم</strong><p>موثوقية الموقّع · مصدر التقرير · مدى إسناد الدليل للصياغة</p></div></div></details></details><section class="practice"><h3>قائمة المراجعة</h3><fieldset id="review-checks"><legend>عناصر المراجعة</legend><label><input type="checkbox"> موثوقية الموقّع</label><label><input type="checkbox"> مصدر التقرير</label><label><input type="checkbox"> مدى إسناد الدليل للصياغة</label></fieldset><div id="practice-controls" hidden><p>يحفظ زر الحفظ اختياراتك في القائمة. تبقى تفاصيل التدريب في هذه الصفحة إلى أن تصدّرها.</p><label>ادعاء خيالي<input id="practice-name" maxlength="120" dir="auto"></label><label>دليل تدريبي <select id="practice-a"><option>JUnit</option><option>ملف إصدار</option></select></label><label><input id="practice-details" type="checkbox"> أدرج تفاصيل التدريب</label><h4>معاينة البطاقة النصّية</h4><pre tabindex="0" id="practice-preview" dir="auto"></pre><div class="controls"><button type="button" id="practice-save">احفظ على هذا الجهاز</button><button type="button" id="practice-delete">احذف قائمة المراجعة المحفوظة</button><button type="button" id="practice-export">نزّل البطاقة النصّية</button></div><p id="practice-status" role="status"></p></div><script>(function practiceClient(config) {
+  const byId = id => document.getElementById(id);
+  const key = (config.proof ? 'attestwright' : 'mirroredrelease')+'-review-v5';
+  const checks = [...byId('review-checks').querySelectorAll('input')];
+  const controls = byId('practice-controls');
+  const preview = byId('practice-preview');
+  const status = byId('practice-status');
+  const get = id => byId('practice-'+id);
+  let revision = 0;
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(saved)) checks.forEach((box,i)=> { box.checked = saved[i] === true; });
+  } catch {}
+  async function describe(value) {
+    const bytes = new TextEncoder().encode(value);
+    try {
+      const digest = await crypto.subtle.digest('SHA-256',bytes);
+      return bytes.length+' '+config.bytes+' · '+Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
+    } catch {
+      return bytes.length+' '+config.bytes+' · '+config.unavailable;
+    }
+  }
+  async function render() {
+    const latest = ++revision;
+    const lines = [config.label,...checks.map((box,i)=>(box.checked?'[x] ':'[ ] ')+config.fields[i])];
+    get('export').disabled = true;
+    if (get('details').checked) {
+      lines.push(get('name').value);
+      if (config.proof) lines.push(get('a').value);
+      else lines.push(...await Promise.all([describe(get('a').value),describe(get('b').value)]));
+    }
+    if (latest !== revision) return;
+    preview.textContent = lines.join('\n');
+    get('export').disabled = false;
+  }
+  controls.addEventListener('input',render);
+  checks.forEach(box=>box.addEventListener('change',render));
+  get('save').addEventListener('click',()=>{
+    try {
+      localStorage.setItem(key,JSON.stringify(checks.map(box=>box.checked)));
+      status.textContent = config.saved;
+    } catch { status.textContent = config.error; }
+  });
+  get('delete').addEventListener('click',()=>{
+    try {
+      localStorage.removeItem(key);
+      checks.forEach(box=>{ box.checked = false; });
+      render();
+      status.textContent = config.deleted;
+    } catch { status.textContent = config.error; }
+  });
+  get('export').addEventListener('click',()=>{
+    const url = URL.createObjectURL(new Blob([preview.textContent],{type:'text/plain;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'practice-card.txt';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  controls.hidden = false;
+  render();
+})({"proof":true,"label":"عيّنة تدريبية","fields":["موثوقية الموقّع","مصدر التقرير","مدى إسناد الدليل للصياغة"],"saved":"حُفظت القائمة.","deleted":"حُذفت القائمة المحفوظة.","error":"التخزين المحلي غير متاح.","bytes":"بايتات UTF-8","unavailable":"بصمة SHA-256 غير متاحة في سياق المتصفّح هذا."});</script></section><script>(function labClient(config) {
+  const byId = id => document.getElementById(id);
+  const controls = byId('sample-controls');
+  const choices = [...controls.querySelectorAll('button')];
+  const candidate = byId('candidate');
+  const answer = byId('answer');
+  let current = 1;
+  function render(index) {
+    current = index;
+    choices.forEach((button,i) => button.setAttribute('aria-pressed', i === index));
+    candidate.textContent = config.digests[index];
+    if (config.proof) {
+      const field = document.createElement(index ? 'mark' : 'span');
+      field.textContent = index ? 'complete coverage' : 'no failures';
+      byId('claim').replaceChildren('The synthetic test report shows ',field,'.');
+    } else {
+      byId('digest-row').toggleAttribute('data-difference',Boolean(index));
+      if (index) candidate.append(' · ',config.different);
+      answer.textContent = '';
+    }
+    const result = document.createElement('bdi');
+    result.dir = 'ltr';
+    result.textContent = config.verdicts[index];
+    byId('fixture-status').replaceChildren(result,' · '+config.notes[index]);
+  }
+  choices.forEach((button,i) => button.addEventListener('click',() => render(i)));
+  document.querySelectorAll('[data-guess]').forEach(button => button.addEventListener('click',() => {
+    answer.textContent = current ? config.answer : config.showDrift;
+  }));
+  render(0);
+  controls.hidden = false;
+})({"proof":true,"digests":["ff19a4b6159fd2da3693cefb1765d786bcd65776bf4ea5a62fca543d1c6928a0","1b35af33bf169087e2b2ace0128630eb32cede389670cee0dd8bbb3e98f60fe4"],"verdicts":["VERIFIED","TAMPERED / CLAIM_DIGEST_MISMATCH"],"notes":["بصمة الادعاء تطابق البصمة في البيان الموقّع.","تغيّر الادعاء، وظلّ الملخّص الموقّع والملف المختار ثابتين. راجع ما إذا كان الملخّص يسند الصياغة."],"answer":"الاختلاف في بصمة SHA-256. قد يتساوى الحجم رغم اختلاف المحتوى.","showDrift":"اختر الاختلاف لمقارنة الملف المعدّل.","different":"مختلفتان"});</script></section>
+<section id="strategy" aria-labelledby="strategy-title">
+<h2 id="strategy-title">دور الأداة في مراجعة الإصدار</h2>
+<div class="strategy-grid">
+<article><h3>لمن صُمّمت الأداة؟</h3><p>لمراجعي الإصدارات الذين يتلقّون ملخّصات اختبار موقّعة ويختارون ملف الإصدار المطلوب فحصه. مدى ملاءمتها لهذه الفئة غير مثبت (UNPROVEN).</p></article>
+<article><h3>مشكلة المراجعة</h3><p>قد يتغيّر نص الادعاء بعد توقيع الدليل. يحتاج المراجع إلى معرفة ما إذا كان النص الحالي والملف المختار لا يزالان يطابقان الدليل.</p></article>
+<article><h3>متى تُستخدم؟</h3><p>قبل الاعتماد على ادعاء ربما عُدّل بعد التوقيع. مدى إلحاح الحاجة في السوق غير مثبت (UNPROVEN).</p></article>
+<article><h3>مقارنةً بالمراجعة اليدوية</h3><p>تجمع الأداة فحص التوقيع والارتباط بالدليل وسياسة الملخّص في نتيجة واحدة. ويظل تقدير موثوقية الموقّع ومصدر التقرير ومدى إسناد الملخّص للصياغة من مسؤولية المراجع.</p></article>
+<article><h3>حدود النتيجة</h3><p>اجتياز سياسة الملخّص لا يثبت التغطية أو تنفيذ الاختبارات أو موثوقية الموقّع. سلوك الأداة والبيئة المضيفة غير مثبت (UNPROVEN).</p></article>
+<article><h3>كيف تعمل الأداة؟</h3><p>3 خطوات</p><ol><li>استخلص ملخّص الاختبارات واربطه بالادعاء المحدّد وملف الإصدار المختار.</li><li>اطلب توقيع البيان من جهة خارجية، ثم ضمّن الغلاف الموقّع في نسخة من مستند Markdown.</li><li>تحقّق من التوقيع بالمفتاح المقدّم، ومن ارتباط الدليل بالمدخلات، ومن سياسة الملخّص.</li></ol></article>
+</div>
+<div><h3>أسئلة شائعة</h3><details><summary>هل يتحقّق التضمين من التوقيع؟</summary><p>يفحص التضمين بنية الغلاف والبيان وارتباطه بالادعاء. يتحقّق أمر verify من التوقيع باستخدام المفتاح العام المقدّم.</p></details><details><summary>هل تعني VERIFIED أن صياغة الادعاء مبرّرة؟</summary><p>يقرّر المراجع ما إذا كان الملخّص الموقّع يسند الادعاء.</p></details></div>
+</section>
+<section id="blue-ocean" lang="ar" dir="rtl" aria-labelledby="bo-attestwright-heading">
+  <style>
+#blue-ocean {
+  --bo-ink: var(--blue-ocean-ink, CanvasText);
+  --bo-line: color-mix(in srgb, var(--bo-ink) 65%, transparent);
+  --bo-tint: color-mix(in srgb, var(--accent, #8067d9) 10%, Canvas);
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  color: var(--bo-ink);
+  background: var(--blue-ocean-surface, Canvas);
+  text-align: start;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+#blue-ocean :is(h2, h3, h4, p, figure, dl) { margin: 0; }
+#blue-ocean h3 { margin-block: 1.5rem .65rem; }
+#blue-ocean .bo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+}
+#blue-ocean .bo-card {
+  padding: 1rem;
+  border: 1px solid var(--bo-line);
+  border-inline-start: .25rem solid var(--accent, #8067d9);
+  border-radius: .65rem;
+  background: var(--bo-tint);
+}
+#blue-ocean .bo-card ul { margin: .5rem 0 0; padding-inline-start: 1.25rem; }
+#blue-ocean svg { display: block; inline-size: 100%; max-inline-size: 45rem; margin-block: .65rem; }
+#blue-ocean .bo-axis { stroke: var(--bo-line); }
+#blue-ocean .bo-label { fill: currentColor; font: 15px system-ui, sans-serif; }
+#blue-ocean .bo-series {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#blue-ocean .bo-primary { stroke-width: 3.5; }
+#blue-ocean .bo-dash { stroke-dasharray: 9 6; }
+#blue-ocean .bo-dot { stroke-dasharray: 1 6; }
+#blue-ocean .bo-key { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; list-style: none; padding: 0; }
+#blue-ocean .bo-key li { display: flex; align-items: center; gap: .45rem; }
+#blue-ocean .bo-key-sample { inline-size: 2rem; flex: none; border-block-start: 3px solid currentColor; }
+#blue-ocean .bo-key-sample.bo-dash { border-block-start-style: dashed; }
+#blue-ocean .bo-key-sample.bo-dot { border-block-start-style: dotted; }
+#blue-ocean .bo-factors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .25rem 1.75rem; padding-inline-start: 1.75rem; }
+#blue-ocean table { border-collapse: collapse; inline-size: 100%; table-layout: fixed; }
+#blue-ocean caption { text-align: start; padding-block: .65rem; }
+#blue-ocean :is(th, td) { border: 1px solid var(--bo-line); padding: .4rem; text-align: start; vertical-align: top; }
+#blue-ocean summary { cursor: pointer; }
+#blue-ocean dt { font-weight: 700; }
+#blue-ocean dd { margin: 0 0 .55rem; }
+#blue-ocean .bo-note { margin-block-start: .6rem; }
+</style>
+  <header >
+    <h2 id="bo-attestwright-heading">بوابات أدلة للعمل بمساعدة الذكاء الاصطناعي</h2>
+    <p>تحقّق من ادعاء محدد في الإصدار بالرجوع إلى ملخص JUnit موقّع وبصمة SHA-256 للملف الذي تختاره.</p>
+    <p class="bo-note">لا تزال فعالية التحقّق والتشغيل داخل التطبيق المضيف للمهارة غير مثبتتَين.</p>
+  </header>
+  <h3>الإجراءات الأربعة</h3>
+  <div class="bo-grid">
+    <div class="bo-card">
+      <h4>الاستبعاد</h4>
+      <ul>
+        <li>اترك تقدير موثوقية الموقّع ومصدر التقرير للمراجع.</li>
+        <li>استبعد المدخلات الخام من الردّ الافتراضي للمهارة.</li>
+      </ul>
+    </div>
+    <div class="bo-card">
+      <h4>التقليص</h4>
+      <ul>
+        <li>احصر كل طلب تحقّق في ادعاء واحد محدّد بعلامة.</li>
+        <li>اختصر مخرجات المراجعة في الحالة والسبب والملخّص المتاح.</li>
+      </ul>
+    </div>
+    <div class="bo-card">
+      <h4>التعزيز</h4>
+      <ul>
+        <li>تحقّق من التوقيع بالمفتاح العام المقدّم عند تنفيذ أمر التحقّق.</li>
+        <li>افحص نص الادعاء ومحتوى ملف الإصدار المحدّد وسياسة الملخّص معًا.</li>
+      </ul>
+    </div>
+    <div class="bo-card">
+      <h4>الابتكار</h4>
+      <ul>
+        <li>اربط غلاف الدليل بمعرّف الادعاء المحدّد وبصمته عند التضمين.</li>
+        <li>قدّم نتيجة منظّمة بصيغة JSON عند طلب التحقّق صراحةً عبر المهارة.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 id="bo-attestwright-canvas">منحنيات القيمة</h3>
+  <figure aria-labelledby="bo-attestwright-canvas">
+    <figcaption>UNPROVEN — هذه الدرجات تقدير غير مثبت من الفريق لمدى تركيز كل نهج على العامل ضمن سير العمل الموضّح. الصفر يعني أن العامل خارج نطاق التركيز، و٤ يعني أنه في صلبه.</figcaption>
+    <svg viewBox="0 0 616 213" aria-hidden="true" focusable="false">
+      <line class="bo-axis" x1="48" x2="568" y1="172" y2="172"/><text class="bo-label" x="591" y="177" text-anchor="middle">٠</text>
+      <line class="bo-axis" x1="48" x2="568" y1="137" y2="137"/><text class="bo-label" x="591" y="142" text-anchor="middle">١</text>
+      <line class="bo-axis" x1="48" x2="568" y1="102" y2="102"/><text class="bo-label" x="591" y="107" text-anchor="middle">٢</text>
+      <line class="bo-axis" x1="48" x2="568" y1="67" y2="67"/><text class="bo-label" x="591" y="72" text-anchor="middle">٣</text>
+      <line class="bo-axis" x1="48" x2="568" y1="32" y2="32"/><text class="bo-label" x="591" y="37" text-anchor="middle">٤</text>
+      <polyline class="bo-series bo-dot" points="568,137 464,137 360,32 256,67 152,32 48,32"/>
+      <polyline class="bo-series bo-dash" points="568,137 464,137 360,32 256,67 152,32 48,102"/>
+      <polyline class="bo-series bo-primary" points="568,32 464,32 360,32 256,32 152,172 48,172"/>
+      <text class="bo-label" x="568" y="200" text-anchor="middle">١</text>
+      <text class="bo-label" x="464" y="200" text-anchor="middle">٢</text>
+      <text class="bo-label" x="360" y="200" text-anchor="middle">٣</text>
+      <text class="bo-label" x="256" y="200" text-anchor="middle">٤</text>
+      <text class="bo-label" x="152" y="200" text-anchor="middle">٥</text>
+      <text class="bo-label" x="48" y="200" text-anchor="middle">٦</text>
+    </svg>
+    <ul class="bo-key" aria-hidden="true">
+      <li><span class="bo-key-sample bo-primary"></span><bdi>AttestWright</bdi></li>
+      <li><span class="bo-key-sample bo-dash"></span><bdi>إثباتات Sigstore Cosign</bdi></li>
+      <li><span class="bo-key-sample bo-dot"></span><bdi>إثباتات ملفات الإصدار من GitHub</bdi></li>
+    </ul>
+    <ol class="bo-factors" aria-hidden="true" style="list-style-type: arabic-indic">
+      <li>الربط بادعاء محدّد</li>
+      <li>مراجعة ملخّص JUnit الموقّع</li>
+      <li>التحقّق من محتوى الملف بالبايت</li>
+      <li>التحقّق بمواد محلّية</li>
+      <li>سير عمل عام للإثباتات</li>
+      <li>إثبات منشأ البناء ضمن CI</li>
+    </ol>
+    <details>
+      <summary>عرض درجات المقارنة في جدول</summary>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="درجات تقديرية غير مثبتة من ٠ إلى ٤"><table>
+        <caption>درجات تقديرية غير مثبتة من ٠ إلى ٤</caption>
+        <thead><tr><th scope="col">عامل المقارنة</th><th scope="col"><bdi>AttestWright</bdi></th><th scope="col"><bdi>إثباتات Sigstore Cosign</bdi></th><th scope="col"><bdi>إثباتات ملفات الإصدار من GitHub</bdi></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">١. الربط بادعاء محدّد</th><td>٤</td><td>١</td><td>١</td></tr>
+          <tr><th scope="row">٢. مراجعة ملخّص JUnit الموقّع</th><td>٤</td><td>١</td><td>١</td></tr>
+          <tr><th scope="row">٣. التحقّق من محتوى الملف بالبايت</th><td>٤</td><td>٤</td><td>٤</td></tr>
+          <tr><th scope="row">٤. التحقّق بمواد محلّية</th><td>٤</td><td>٣</td><td>٣</td></tr>
+          <tr><th scope="row">٥. سير عمل عام للإثباتات</th><td>٠</td><td>٤</td><td>٤</td></tr>
+          <tr><th scope="row">٦. إثبات منشأ البناء ضمن CI</th><td>٠</td><td>٢</td><td>٤</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+  </figure>
+  <h3>دور المنتج في مسار العمل</h3>
+  <p>يفحص MirroredRelease تطابق النسختين. ويتحقق AttestWright من التوقيع المقدّم وربط الادعاء بالملف وسياسة الملخص. ويقيّم المراجع الثقة بالموقّع ومصدر التقرير ومدى دعم الأدلة لصياغة الادعاء. <a href="#works-with">راجع خطوات تمرير الملفات</a>.</p>
+  
+  <h3>اختبارات الاستراتيجية الثلاثة</h3>
+  <dl>
+    <dt>التركيز</dt>
+    <dd>ادعاء إصدار واحد محدّد والأدلة المقدّمة بشأنه.</dd>
+    <dt>التمايز</dt>
+    <dd>راجع نص الادعاء وملف الإصدار المحدّد وملخّص الاختبارات الموقّع في عملية تحقّق واحدة.</dd>
+    <dt>عبارة موجزة وجذّابة</dt>
+    <dd>تحقّق من الادعاء بالرجوع إلى ملخّص الاختبارات الموقّع والملف الذي بين يديك.</dd>
+  </dl>
+  <p class="bo-note"><strong>لمن لا يناسب هذا النهج.</strong> تحتاج الفرق التي تريد تقييم موثوقية الموقّع أو كفاية الأدلة لإسناد صياغة الادعاء إلى مراجعة منفصلة.</p>
+</section>
+
     <section id="demo" class="demo" aria-labelledby="demo-title">
       <h2 id="demo-title">النتائج الاصطناعية المتوقّعة</h2>
       <dl class="results">
@@ -411,15 +363,15 @@ html[dir=rtl] .mk-progress{transform-origin:100% 50%}
       <details>
         <summary>اعرض أوامر العرض التجريبي</summary>
         <p>من المجلّد الجذر للمنتج، استبدل <bdi><code>EXE</code></bdi> بالمسار المطلق لملفّ <bdi>OpenSSL</bdi> تنفيذي محلي موثوق يقع خارج مجلّد بيانات العرض. على <bdi>Windows</bdi>، استخدم <bdi dir="ltr"><code>py -3 -I</code></bdi> بدلًا من <bdi dir="ltr"><code>python3 -I</code></bdi>. أضف <bdi dir="ltr"><code>--format json</code></bdi> للحصول على نتيجة منظّمة.</p>
-        <pre dir="ltr" lang="en"><code>python3 -I skills/attestwright/scripts/attestwright.py demo --openssl "EXE"
+        <pre tabindex="0" dir="ltr" lang="en"><code>python3 -I skills/attestwright/scripts/attestwright.py demo --openssl "EXE"
 python3 -I skills/attestwright/scripts/attestwright.py demo --openssl "EXE" --stage tampered</code></pre>
       </details>
     </section>
     <section id="verify" class="guide">
       <h2>التحقّق من ادعاء</h2>
       <div>
-        <p>استخدم المهارة عند طلبها صراحةً فقط.</p>
-        <pre dir="ltr" lang="en"><code>Use $attestwright to verify this claim.</code></pre>
+        <p>استخدم المهارة عند طلبها صراحةً.</p>
+        <pre tabindex="0" dir="ltr" lang="en"><code>Use $attestwright to verify this claim.</code></pre>
         <p>تستهدف أداة سطر الأوامر <bdi dir="ltr">Python 3.11+</bdi> وتستخدم ملفّ <bdi>OpenSSL</bdi> تنفيذيًا محليًا يُوفَّر على نحو منفصل للتحقّق بتقنية <bdi>Ed25519</bdi>.</p>
         <ol><li><strong>الجمع</strong> — استخرج ملخّص <bdi>JUnit</bdi> واربط البصمتين الرقميتين للادعاء والملفّ.</li><li><strong>الإدراج</strong> — أدرج مغلّفًا موقّعًا خارجيًا في نسخة بصيغة <bdi>Markdown</bdi>.</li><li><strong>التحقّق</strong> — افحص توقيع <bdi>Ed25519</bdi> والارتباطات وسياسة الملخّص.</li></ol>
         <p>يفحص أمر <bdi><code>embed</code></bdi> بنية مغلّف <bdi>DSSE</bdi> ومخطّط البيان وارتباطه بمعرّف الادعاء وبصمته الرقمية. يتحقّق أمر <bdi><code>verify</code></bdi> من التوقيع باستخدام المفتاح العام المقدَّم.</p>
@@ -432,14 +384,15 @@ python3 -I skills/attestwright/scripts/attestwright.py demo --openssl "EXE" --st
         <p><bdi><strong>UNPROVEN</strong></bdi> — أداة سطر الأوامر، وقابلية التشغيل البيني، ووسائل حماية نظام الملفات، والتوافق مع المنصّات.</p>
         <p><bdi><strong>UNPROVEN</strong></bdi> — العرض الاصطناعي، والتحزيم، والتثبيت في البيئة المضيفة.</p>
         <p>لم يُثبت بعد توافق بيئة التشغيل، ولا سلوك التشغيل والبيئة المضيفة، ولا التحقّق من البداية إلى النهاية (<bdi><strong>UNPROVEN</strong></bdi>).</p>
-        <p>يتطلّب التوزيع موافقة المالك وتأكيد ملكية المستودع ومراجعة العلامة التجارية. يتبع ترخيص <bdi>Apache-2.0</bdi> النهج المتّبع في المنتجات الشقيقة ريثما يؤكّده المالك قبل التوزيع.</p>
+        <p>ترخيص <bdi>Apache-2.0</bdi> · الإصدار v0.1.0</p>
       </div>
     </section>
+<section id="arcade"><h2>طاولة المراجعة</h2><p>طابق مراجع الادعاء المطبوعة مع ملخّص موقّع وملف إصدار.</p><a class="button" href="play/index.html">افتح جولة التدريب</a></section>
 <section id="community" aria-labelledby="community-heading">
     <div class="community-header">
       <span class="community-kicker">انضم إلينا</span>
       <h2 id="community-heading" class="community-title">مجتمع المشروع</h2>
-      <p class="community-subtitle">سواء كنت تقدم تحسينات برمجية، أو تشارك في حل المشكلات، فإن مساهمتك هي المحرك الأساسي لنجاح هذا المشروع.</p>
+      <p class="community-subtitle">ستُعتمد روابط النقاش بعد تأكيد المستودع مع مالكه. في هذه الأثناء، جرّب الحالات الاصطناعية وسجّل النتيجة المتوقّعة وما ظهر لك.</p>
     </div>
 
     <div class="community-grid">
@@ -457,345 +410,50 @@ python3 -I skills/attestwright/scripts/attestwright.py demo --openssl "EXE" --st
             </div>
             <h3 id="contribute-title" class="card-title">المساهمة</h3>
           </div>
-          <p class="card-summary">شارك في تطوير الشفرة المصدرية، أو أبلغ عن العيوب، أو انضم للنقاشات الهندسية، أو اختر مهمتك الأولى لبدء المساهمة.</p>
+          <p class="card-summary">إذا لاحظت اختلافًا، سجّل اسم العيّنة الاصطناعية التي اخترتها والنتيجة التي ظهرت.</p>
         </div>
 
-        <ul class="community-links">
-</ul>
+        <ul class="community-links"><li><a class="community-link-btn" href="#try">جرّب المثال في المتصفح</a></li><li><a class="community-link-btn" href="play/index.html">العب الجولة التدريبية</a></li></ul>
       </article>
 
       <!-- البطاقة الثانية: الدعم -->
       </div>
-  <style>.community-grid{grid-template-columns:minmax(0,42rem);justify-content:center}</style></section>
+  </section>
 </div>
 </main>
-<section class="mk-mission" data-mk-mission aria-label="المهمة">
-<p class="mk-m-tag">مراجعة ادعاء بشأن إصدار بالاستناد إلى أدلة اختبار موقَّعة</p>
-<div class="mk-m-grid"><div><h2>المهمة</h2><p>التحقّق من ادعاء محدّد بشأن إصدار بمقارنته بملخّص JUnit موقَّع وملفّ يختاره المراجع.</p></div><div><h2>الرؤية</h2><p>التحقّق من توقيع Ed25519، ومن الارتباط بالادعاء والملفّ المختار، ومن استيفاء سياسة الملخّص.</p></div></div>
-<p class="mk-m-vals">لم يُثبت بعد سلوك أداة سطر الأوامر أو قابلية التشغيل البيني أو وسائل حماية نظام الملفات أو التوافق مع المنصّات أو العرض ببيانات اصطناعية أو التحزيم أو التثبيت في البيئة المضيفة (UNPROVEN). يبقى المراجع مسؤولًا عن تقييم موثوقية الموقّع ومصدر التقرير وصياغة الادعاء.</p>
-</section>
-<aside style="max-width:60rem;margin:2rem auto;padding:1rem 1.25rem;border:1px solid currentColor;border-radius:.75rem" data-play><strong>راجع ادعاءً بشأن إصدار بالاستناد إلى أدلة اختبار موقَّعة</strong> · <a href="#demo">عرض ببيانات اصطناعية</a>. لم تُثبت بعد مخرجات سطر الأوامر أو مدة العرض أو التحزيم أو التوافق مع البيئة المضيفة للمهارة (<bdi>UNPROVEN</bdi>).</aside>
-<footer class="native-footer"><div class="wrap footer-inner"><span><bdi lang="en">AttestWright</bdi> · <bdi dir="ltr">0.1.0</bdi></span><a href="#top">العودة إلى الأعلى</a></div></footer>
-<script data-mk>window.__MK={"scene": "none", "float": "", "c1": "#253D91", "c2": "#F4F7FC", "ok": "#425473", "cx": 0.2, "cy": 0.4, "size": 0.6, "alpha": 0.38};
-if(window.innerWidth<700){window.__MK.alpha=Math.min(window.__MK.alpha||.4,.2);}
-/* OmniMesh motion kit. Vanilla JS, no dependencies. Config: window.__MK = {scene,c1,c2,ok,cx,alpha,light} */
-(function () {
-  'use strict';
-  var C = window.__MK || {};
-  C.scene = C.scene || 'shield'; C.c1 = C.c1 || '#f5a524'; C.c2 = C.c2 || '#ffd27a'; C.ok = C.ok || '#2bd576';
-  C.cx = C.cx == null ? 0.74 : C.cx; C.alpha = C.alpha || 0.6;
-  var motionPreference = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
-  var RM = !!(motionPreference && motionPreference.matches);
-  var FINE = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
-  var doc = document, root = doc.documentElement;
-  var motionCallbacks = [];
-  function $$(s, r) { return [].slice.call((r || doc).querySelectorAll(s)); }
-  function updateMotionPreference(event) {
-    RM = event.matches;
-    motionCallbacks.forEach(function (callback) { callback(); });
+
+<footer class="site-footer"><p>بوابات أدلة قابلة للتحقق للأعمال الهندسية بمساعدة الذكاء الاصطناعي</p><p>ترخيص Apache-2.0 · الإصدار v0.1.0</p><div class="links"><a rel="noopener" href="https://github.com/QidarSarhan/attestwright">الكود المصدري</a><a rel="noopener" href="https://github.com/QidarSarhan/attestwright/blob/main/LICENSE">اقرأ الرخصة</a><a href="../index.html" lang="en">English</a><a href="../offline-ar.html" download>نزّل الشرح للعمل دون اتصال</a></div><small>جزء من OmniMesh</small></footer>
+
+
+<script>(function sceneClient() {
+  const stage = document.querySelector('.stage');
+  const replay = document.querySelector('.hero-replay');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const settle = () => stage.classList.remove('playing');
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry])=>{ if (!entry.isIntersecting) settle(); }).observe(stage);
   }
-  if (motionPreference) {
-    if (motionPreference.addEventListener) motionPreference.addEventListener('change', updateMotionPreference);
-    else motionPreference.addListener(updateMotionPreference);
+  replay.hidden = false;
+  replay.addEventListener('click',()=>{
+    settle();
+    if (reduced.matches || document.hidden) return;
+    void stage.offsetWidth;
+    stage.classList.add('playing');
+  });
+  document.addEventListener('visibilitychange',()=>{ if (document.hidden) settle(); });
+  reduced.addEventListener('change',settle);
+})();(function launchClient() {
+  document.querySelectorAll('[data-launch-url]').forEach(link=>{
+    const url = link.dataset.launchUrl;
+    if (!url.includes('OWNER-'+'PLACEHOLDER')) {
+      link.href = url;
+      link.hidden = false;
+    }
+  });
+  const install = document.getElementById('launch-install');
+  if (install && !install.dataset.command.includes('<'+'owner'+'>')) {
+    install.querySelector('code').textContent = install.dataset.command;
+    install.hidden = false;
   }
-  root.style.setProperty('--mk-c1', C.c1);
-  root.style.setProperty('--mk-glow', C.glow || (C.c1 + '66'));
-
-  function findHero() {
-    var h = doc.querySelector('h1'); if (!h) return null;
-    var best = h, e = h.parentElement, lim = Math.max(innerHeight * 1.5, 900);
-    while (e && e.tagName !== 'BODY' && e.tagName !== 'MAIN' && e.tagName !== 'HTML') {
-      if (e.getBoundingClientRect().height <= lim) best = e; else break;
-      e = e.parentElement;
-    }
-    return best;
-  }
-  var hero = findHero();
-
-  function initProgress() {
-    var bar = doc.createElement('div'); bar.className = 'mk-progress'; bar.setAttribute('aria-hidden', 'true');
-    doc.body.appendChild(bar);
-    var tick = false;
-    function upd() { tick = false; if (RM) return; var m = root.scrollHeight - innerHeight; root.style.setProperty('--mk-p', m > 0 ? Math.min(1, scrollY / m).toFixed(4) : 0); }
-    addEventListener('scroll', function () { if (!RM && !tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-    upd();
-    motionCallbacks.push(function () { if (!RM && !tick) upd(); });
-  }
-
-  function initHeroIntro() {
-    if (!hero) return;
-    var sel = 'h1, h1 ~ p, .eyebrow, [class*=eyebrow], .lead, .cta, .actions, .stats, .metrics';
-    var seen = [], i = 0;
-    $$(sel, hero).forEach(function (el) {
-      if (seen.indexOf(el) > -1 || el.closest('.term,pre,figure')) return;
-      seen.push(el); el.style.setProperty('--mk-d', (0.08 * i++).toFixed(2) + 's'); el.classList.add('mk-hi');
-    });
-    $$('.btn.primary, .btn-primary, .cta a:first-child', hero).forEach(function (b) { b.classList.add('mk-shine'); });
-  }
-
-  function initReveal() {
-    if (!('IntersectionObserver' in window)) return;
-    var sel = 'section h2, section .sub, .card, article, .pipeline li, .chip, .limits li, .limits, .pane, .tabs, .title-block, .ledger, .agents-list li, footer';
-    var els = $$(sel).filter(function (el) { return !(hero && hero.contains(el)); });
-    els = els.filter(function (el) { return !els.some(function (o) { return o !== el && o.contains(el); }); });
-    var tiltSel = '.card, .pane, article, .pipeline li, .ledger';
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var el = en.target; io.unobserve(el); el.classList.add('mk-in');
-        if (el.classList.contains('mk-tilt')) setTimeout(function () { el.classList.add('mk-done'); }, 1100);
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    els.forEach(function (el) {
-      var sibs = el.parentElement ? [].slice.call(el.parentElement.children) : [el];
-      el.style.setProperty('--mk-d', (Math.min(sibs.indexOf(el), 6) * 0.07).toFixed(2) + 's');
-      el.classList.add('mk-rv');
-      if (FINE && el.matches(tiltSel)) el.classList.add('mk-tilt');
-      io.observe(el);
-    });
-    if (!FINE) return;
-    $$('.mk-tilt').forEach(function (el) {
-      el.addEventListener('pointermove', function (e) {
-        if (RM) return;
-        var r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-        el.style.setProperty('--ry', (px * 9).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg');
-      });
-      el.addEventListener('pointerleave', function () { if (RM) return; el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
-    });
-    motionCallbacks.push(function () {
-      if (!RM) return;
-      $$('.mk-tilt').forEach(function (el) {
-        el.style.removeProperty('--rx');
-        el.style.removeProperty('--ry');
-      });
-    });
-  }
-
-  function initCounters() {
-    if (!('IntersectionObserver' in window)) return;
-    var leaves = $$('.stats *, .metrics *, .facts *, [class*=stat] *').filter(function (el) {
-      return el.children.length === 0 && /^\d{1,4}$/.test(el.textContent.trim());
-    });
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) {
-        if (RM || !en.isIntersecting) return; io.unobserve(en.target);
-        leaves.splice(leaves.indexOf(en.target), 1);
-        var el = en.target, n = parseInt(el.textContent.trim(), 10), t0 = performance.now();
-        el.setAttribute('aria-label', String(n));
-        (function step(now) {
-          var p = RM ? 1 : Math.min(1, (now - t0) / 1100), v = 1 - Math.pow(1 - p, 3);
-          el.textContent = String(Math.round(n * v));
-          if (p < 1) requestAnimationFrame(step);
-        })(t0);
-      });
-    }, { threshold: 0.6 });
-    function applyMotionPreference() {
-      if (RM) io.disconnect();
-      else leaves.forEach(function (el) { io.observe(el); });
-    }
-    applyMotionPreference();
-    motionCallbacks.push(applyMotionPreference);
-  }
-
-  /* ---------- 3D scenes: each returns {n:[[x,y,z]], e:[[i,j]], dn:dotCount, polys?, upd?(t)} ---------- */
-  var B = {};
-  B.shield = function () {
-    var P = [[0, -1.15], [.95, -.78], [.95, .22], [.6, .88], [0, 1.2], [-.6, .88], [-.95, .22], [-.95, -.78]], Z = [-.34, 0, .34], n = [], e = [], L = P.length, i, k;
-    for (k = 0; k < 3; k++) P.forEach(function (p) { var s = 1 - Math.abs(Z[k]) * .35; n.push([p[0] * s, p[1] * s, Z[k]]); });
-    for (k = 0; k < 3; k++) for (i = 0; i < L; i++) { e.push([k * L + i, k * L + (i + 1) % L]); if (k < 2) e.push([k * L + i, (k + 1) * L + i]); }
-    var c = n.length; n.push([0, 0, 0]); for (i = 0; i < L; i++) e.push([c, L + i]);
-    var sh = []; for (i = 0; i <= 8; i++) { var a = Math.PI * i / 8; sh.push(n.length); n.push([Math.cos(a) * .2, -.05 - Math.sin(a) * .26, 0]); }
-    for (i = 0; i < 8; i++) e.push([sh[i], sh[i + 1]]);
-    var bx = [[-.3, -.05], [.3, -.05], [.3, .5], [-.3, .5]].map(function (q) { n.push([q[0], q[1], 0]); return n.length - 1; });
-    for (i = 0; i < 4; i++) e.push([bx[i], bx[(i + 1) % 4]]);
-    return { n: n, e: e, dn: n.length };
-  };
-  B.arch = function () {
-    var n = [], e = [], R = 1, seg = 16, i;
-    [-.45, .45].forEach(function (z) {
-      var s = n.length; for (i = 0; i <= seg; i++) { var a = Math.PI * i / seg; n.push([Math.cos(a) * R, -Math.sin(a) * R, z]); }
-      for (i = 0; i < seg; i++) e.push([s + i, s + i + 1]);
-      var l = n.length; n.push([R, 0, z], [R, 1.25, z], [-R, 0, z], [-R, 1.25, z]);
-      e.push([s, l], [l, l + 1], [s + seg, l + 2], [l + 2, l + 3]);
-    });
-    var half = seg + 5; for (i = 0; i <= seg; i += 2) e.push([i, half + i]);
-    var dn = n.length, g = n.length;
-    for (i = -3; i <= 3; i++) n.push([i * .5, 1.25, -1.3], [i * .5, 1.25, 1.3], [-1.6, 1.25, i * .43], [1.6, 1.25, i * .43]);
-    for (i = 0; i < 7; i++) e.push([g + i * 4, g + i * 4 + 1], [g + i * 4 + 2, g + i * 4 + 3]);
-    return { n: n, e: e, dn: dn };
-  };
-  B.mask = function () {
-    var P = [], n = [], i, base = [];
-    for (i = 0; i < 7; i++) { var y = -1 + i * .33, w = .5 + ((i * 37) % 7) / 7 * .9, z = ((i % 3) - 1) * .35; base.push(w); P.push({ y: y, z: z, w: w, k: 'bar' }); }
-    n.push([1.25, .1, .4]);
-    return { n: n, e: [], dn: 1, polys: P, focus: 0, upd: function (t) { P.forEach(function (p, i) { p.w = base[i] * (.7 + .3 * Math.sin(t * .9 + i * .8)); }); } };
-  };
-  B.lattice = function () {
-    var n = [], e = [], cols = 5, rows = 4, s = .55, r, c, k;
-    for (r = 0; r < rows; r++) for (c = 0; c < cols; c++) {
-      var cx = (c - (cols - 1) / 2) * s * 2, cy = (r - (rows - 1) / 2) * s * 2, b = n.length;
-      for (k = 0; k < 8; k++) { var a = Math.PI / 4 * k; n.push([cx + Math.cos(a) * s * .9, cy + Math.sin(a) * s * .9, 0]); }
-      for (k = 0; k < 8; k++) e.push([b + k, b + (k + 3) % 8]);
-    }
-    return { n: n, e: e, dn: n.length, upd: function (t) { n.forEach(function (v) { v[2] = Math.sin(v[0] * 1.3 + t) * .06 + Math.cos(v[1] * 1.1 - t * .8) * .05; }); } };
-  };
-  B.diff = function () {
-    var P = [], n = [], e = [], i;
-    [-.55, .55].forEach(function (z, pl) {
-      for (i = 0; i < 8; i++) {
-        var w = .4 + ((i * 53 + pl * 17) % 9) / 9 * .7, hot = i === 3;
-        P.push({ y: -1 + i * .28, z: z, x0: -1.1, w: w * 2, h: .12, k: hot ? (pl ? 'add' : 'del') : 'ctx' });
-      }
-    });
-    for (i = 0; i < 8; i++) { n.push([-1.1, -1 + i * .28 + .06, -.55], [-1.1, -1 + i * .28 + .06, .55]); e.push([2 * i, 2 * i + 1]); }
-    return { n: n, e: e, dn: n.length, polys: P };
-  };
-  B.grid = function () {
-    var n = [], e = [], W = 13, H = 8, x, y;
-    for (y = 0; y < H; y++) for (x = 0; x < W; x++) n.push([(x - (W - 1) / 2) * .2, (y - (H - 1) / 2) * .2, 0]);
-    for (y = 0; y < H; y++) for (x = 0; x < W; x++) { var i = y * W + x; if (x < W - 1) e.push([i, i + 1]); if (y < H - 1) e.push([i, i + W]); }
-    return { n: n, e: e, dn: n.length, upd: function (t) { for (var i = 0; i < n.length; i++) { var gx = i % W, gy = (i / W) | 0; n[i][2] = Math.sin(gx * .55 + t * 1.1) * .18 + Math.cos(gy * .7 - t * .9) * .14; } } };
-  };
-  var CFG = {
-    shield: { b: B.shield, ax: -.12, ay: .3, amp: .32, sc: 1 },
-    arch: { b: B.arch, ax: -.42, ay: .6, amp: .45, sc: .78 },
-    mask: { b: B.mask, ax: -.25, ay: .35, amp: .4, sc: .95 },
-    lattice: { b: B.lattice, ax: -.95, ay: .25, amp: .35, sc: .62 },
-    diff: { b: B.diff, ax: -.2, ay: .65, amp: .35, sc: .9 },
-    grid: { b: B.grid, ax: -.85, ay: .35, amp: .4, sc: .85 }
-  };
-
-  function rgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/(.)/g, '$1$1'); return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; }
-  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + Math.max(0, Math.min(1, a)).toFixed(3) + ')'; }
-
-  function initScene() {
-    if (C.scene === 'none' || !hero) return; var cfg = CFG[C.scene] || CFG.shield;
-    var canvas = doc.createElement('canvas'); canvas.className = 'mk-scene'; canvas.setAttribute('aria-hidden', 'true');
-    var fallback = doc.createElement('span'); fallback.className = 'mk-scene-fallback'; canvas.appendChild(fallback);
-    hero.classList.add('mk-hero'); hero.insertBefore(canvas, hero.firstChild);
-    if (C.hide) $$(C.hide).forEach(function (el) { el.style.display = 'none'; });
-    var ctx = canvas.getContext('2d'); if (!ctx) return;
-    var sc = cfg.b(), c1 = rgb(C.c1), c2 = rgb(C.c2 || C.c1), ok = rgb(C.ok), red = rgb('#ff5d6c');
-    var W = 0, H = 0, CX = 0, CY = 0, S = 0, dpr = 1, D = 3.4, ax = cfg.ax, ay = cfg.ay, mx = .5, my = .5;
-    var vis = true, frames = 0, slow = 0, last = 0, stopped = false, narrow = false;
-    var frameId;
-    window.__MKstats = { frames: 0, scene: C.scene, slow: 0, rm: RM };
-
-    function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2); W = hero.clientWidth; H = hero.clientHeight; narrow = W < 720;
-      canvas.width = Math.max(1, Math.round(W * dpr)); canvas.height = Math.max(1, Math.round(H * dpr));
-      CX = W * (narrow ? .5 : C.cx); CY = H * (narrow ? .5 : (C.cy == null ? .5 : C.cy));
-      S = (narrow ? Math.min(W * .34, H * .26) : Math.min(W * .3, H * .4)) * cfg.sc * (C.size || 1);
-    }
-    function pr(v) {
-      var cy = Math.cos(ay), sy = Math.sin(ay), x1 = v[0] * cy + v[2] * sy, z1 = -v[0] * sy + v[2] * cy;
-      var cx = Math.cos(ax), sx = Math.sin(ax), y2 = v[1] * cx - z1 * sx, z2 = v[1] * sx + z1 * cx, s = D / (D + z2);
-      return [CX + x1 * S * s, CY + y2 * S * s, s];
-    }
-    function depthA(s) { return Math.max(.12, Math.min(1, (s - .6) * 1.6)); }
-    function draw(t) {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      var A = C.alpha * (narrow ? .55 : 1), i, P = sc.n.map(pr);
-      if (sc.polys) {
-        sc.polys.forEach(function (p) {
-          var x0 = p.x0 != null ? p.x0 : -p.w, ww = p.x0 != null ? p.w : p.w * 2, h = p.h || .2;
-          var q = [[x0, p.y, p.z], [x0 + ww, p.y, p.z], [x0 + ww, p.y + h, p.z], [x0, p.y + h, p.z]].map(pr), col = c1, fa = .32;
-          if (p.k === 'add') { col = ok; fa = .85; } else if (p.k === 'del') { col = red; fa = .85; } else if (p.k === 'ctx') { fa = .13; }
-          ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); for (var k = 1; k < 4; k++) ctx.lineTo(q[k][0], q[k][1]); ctx.closePath();
-          ctx.fillStyle = rgba(col, fa * A * 1.6); ctx.fill(); ctx.strokeStyle = rgba(col, .55 * A); ctx.lineWidth = 1; ctx.stroke();
-        });
-      }
-      ctx.lineWidth = 1.2;
-      sc.e.forEach(function (ed) {
-        var a = P[ed[0]], b = P[ed[1]]; ctx.strokeStyle = rgba(c1, A * .85 * depthA((a[2] + b[2]) / 2));
-        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-      });
-      var pulse = (t * .32) % 1, dn = sc.dn || 0;
-      for (i = 0; i < dn; i++) {
-        var p = P[i], d = Math.abs(i / dn - pulse); d = Math.min(d, 1 - d); var hot = d < .045;
-        ctx.beginPath(); ctx.arc(p[0], p[1], (hot ? 4.2 : 2.3) * p[2], 0, 6.2832);
-        ctx.fillStyle = rgba(hot ? ok : c2, (hot ? .95 : .8) * A * depthA(p[2]) * 1.2); ctx.fill();
-        if (hot) { ctx.beginPath(); ctx.arc(p[0], p[1], 11 * p[2], 0, 6.2832); ctx.strokeStyle = rgba(ok, .4 * A); ctx.stroke(); }
-      }
-      if (sc.focus != null) {
-        var f = P[sc.focus], r = 7 + 3 * Math.sin(t * 3); ctx.beginPath(); ctx.arc(f[0], f[1], r, 0, 6.2832);
-        ctx.strokeStyle = rgba(ok, .9 * A); ctx.lineWidth = 1.6; ctx.stroke(); ctx.fillStyle = rgba(ok, .9 * A); ctx.beginPath(); ctx.arc(f[0], f[1], 3, 0, 6.2832); ctx.fill();
-      }
-    }
-    function frame(now) {
-      if (RM || stopped) return;
-      if (!vis || doc.hidden) { last = 0; frameId = requestAnimationFrame(frame); return; }
-      var t = now / 1000;
-      if (last) { var dt = now - last; if (dt > 34) slow++; else if (slow > 0) slow--; if (slow > 45) { if (dpr > 1) { dpr = 1; size(); slow = 0; } else { stopped = true; return; } } }
-      last = now; frames++; window.__MKstats.frames = frames; window.__MKstats.slow = slow;
-      if (sc.upd) sc.upd(t);
-      ax += (cfg.ax + (my - .5) * -.4 - ax) * .06;
-      ay += (cfg.ay + Math.sin(t * .4) * cfg.amp + (mx - .5) * .8 - ay) * .06;
-      draw(t); frameId = requestAnimationFrame(frame);
-    }
-    function staticScene() {
-      if (sc.upd) sc.upd(2.2);
-      ax = cfg.ax; ay = cfg.ay;
-      draw(2.2);
-    }
-    function resize() { size(); if (RM) staticScene(); else if (stopped) draw(2.2); }
-    if (window.ResizeObserver) new ResizeObserver(resize).observe(hero); else addEventListener('resize', resize);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0 }).observe(hero);
-    if (FINE) addEventListener('pointermove', function (e) { if (RM) return; var r = hero.getBoundingClientRect(); mx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width))); my = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height))); }, { passive: true });
-    function applyMotionPreference() {
-      window.__MKstats.rm = RM;
-      cancelAnimationFrame(frameId);
-      if (RM) {
-        last = 0; slow = 0; mx = .5; my = .5;
-        staticScene();
-      } else if (!stopped) {
-        frameId = requestAnimationFrame(frame);
-      }
-    }
-    size();
-    applyMotionPreference();
-    motionCallbacks.push(applyMotionPreference);
-  }
-
-
-  function initFloat() {
-    if (!C.float) return;
-    var el = doc.querySelector(C.float); if (!el) return;
-    var rtl = root.dir === 'rtl' || doc.body.dir === 'rtl', sgn = rtl ? -1 : 1, mx = 0, my = 0, cx = 0, cy = 0, vis = true;
-    var frameId;
-    var originalStyle = { transform: el.style.transform, willChange: el.style.willChange, transformStyle: el.style.transformStyle };
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(el);
-    if (FINE) addEventListener('pointermove', function (e) { if (RM) return; mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2; }, { passive: true });
-    function loop() {
-      if (RM) return;
-      if (vis && !doc.hidden) {
-        cx += (mx - cx) * .08; cy += (my - cy) * .08;
-        var ry = sgn * cx * -2.2, rx = cy * 1.6;
-        el.style.transform = (Math.abs(ry) + Math.abs(rx) < .03) ? 'none' : 'perspective(1500px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
-      }
-      frameId = requestAnimationFrame(loop);
-    }
-    function applyMotionPreference() {
-      cancelAnimationFrame(frameId);
-      if (RM) {
-        mx = 0; my = 0; cx = 0; cy = 0;
-        Object.assign(el.style, originalStyle);
-      } else {
-        el.style.willChange = 'transform'; el.style.transformStyle = 'preserve-3d';
-        loop();
-      }
-    }
-    applyMotionPreference();
-    motionCallbacks.push(applyMotionPreference);
-  }
-
-  function boot() {
-    RM = !!(motionPreference && motionPreference.matches);
-    try { initProgress(); initHeroIntro(); initReveal(); initCounters(); initScene(); initFloat(); } catch (err) { if (window.console) console.warn('motion-kit', err); }
-  }
-  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();
-})();
-
-</script>
-<!--mkf--><script type="application/json" id="mkf-config">{"product": "AttestWright", "lang": "ar", "flavour": "ruler", "repo": "QidarSarhan/attestwright", "stars": 0, "forks": 0, "showCounts": false, "marquee": ["release-review", "junit", "attestation", "dsse", "ed25519"], "links": {"github": "https://github.com/QidarSarhan/attestwright", "rss": "https://github.com/QidarSarhan/attestwright/releases.atom"}, "typewriter": {"enabled": true, "selector": "h1"}, "labels": {"copy": "نسخ", "copied": "تم النسخ", "stars": "نجوم", "forks": "فروع", "rss": "خلاصة الإصدارات", "github": "GitHub"}}</script><script defer src="../mkf/features.js"></script><!--/mkf--></body>
+})();</script></body>
 </html>

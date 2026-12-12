@@ -1,0 +1,39 @@
+/* Shared landing-page sizing and interaction rules. */
+:is(.mast nav, .links, .actions, .controls, .strategy-grid, .stages, .pair,
+    .review-scope, .bo-grid, .bo-factors, .bo-key, .bo-key li) > * {
+  min-inline-size: 0;
+}
+pre, .table-scroll, table, img, svg, input, select, textarea {
+  max-inline-size: 100%;
+}
+pre, .table-scroll { overflow-x: auto; }
+pre:focus-visible, .table-scroll:focus-visible { outline-offset: 2px; }
+#blue-ocean svg { block-size: auto; }
+
+.skip, .brand, .links a, .community-link-btn {
+  display: inline-flex;
+  align-items: center;
+}
+.skip, .brand, .links a, .community-link-btn, .button, button, summary {
+  min-inline-size: 40px;
+  min-block-size: 40px;
+}
+fieldset label:has(input[type=checkbox]), .practice label:has(input[type=checkbox]) {
+  min-block-size: 40px;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.practice input[type=checkbox] { inline-size: auto; }
+pre[dir=auto]:dir(rtl) { direction: rtl; }
+
+@media (max-width: 50rem) {
+  :lang(ar) .hero h1 { max-inline-size: 100%; }
+  main p > a {
+    display: inline-block;
+    min-inline-size: 40px;
+    min-block-size: 40px;
+    max-inline-size: 100%;
+    padding-block: .45rem;
+  }
+}

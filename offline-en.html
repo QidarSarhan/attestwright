@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AttestWright — Review a release claim against signed test evidence</title>
+<meta name="description" content="Review a release claim against signed test evidence">
+
+
+
+
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPjx0aXRsZSBpZD0idGl0bGUiPkF0dGVzdFdyaWdodDwvdGl0bGU+PHN0eWxlPnN2Z3stLXBhcGVyOiNGRkY3RUM7LS1pbms6IzMwMjIzMTstLXByaW1hcnk6IzY4MjM0NDstLWFjY2VudDojODI0MDE4Oy0tc3VjY2VzczojMjI1ODNFOy0tZXJyb3I6IzhBMjkyRDstLWxpbmU6IzY4NDk1MX08L3N0eWxlPjxwYXRoIGZpbGw9InZhcigtLXByaW1hcnkpIiBkPSJNMyA0aDE5djRIN3YxMEgzem0yNiAxMHYxNEgxMHYtNGgxNVYxNHoiLz48cGF0aCBmaWxsPSJ2YXIoLS1hY2NlbnQpIiBkPSJNMTAgMTFoMTJ2MTBIMTB6Ii8+PC9zdmc+Cg==" type="image/svg+xml">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>:root{color-scheme:light dark;--paper:#FFF7EC;--ink:#302231;--primary:#682344;--accent:#824018;--success:#22583E;--error:#8A292D;--line:#684951;--shadow:3px 3px 0 #351A2E;--type-display:Georgia, 'Times New Roman', serif;--type-body:system-ui, 'Segoe UI', sans-serif;--type-arabic:Tahoma, 'Segoe UI', Arial, sans-serif;--type-data:ui-monospace, Consolas, 'Courier New', monospace;--type-displayWeight:700;--type-displayTracking:-0.035em;--type-displayNumerals:oldstyle-nums proportional-nums;--type-dataNumerals:tabular-nums lining-nums;--surface:0px;--control:0px;--ease:cubic-bezier(.2,.72,.22,1);--reveal:linear;--hero-duration:960ms;--interaction:140ms}
+@media(prefers-color-scheme:dark){:root{--paper:#241823;--ink:#FFF0DB;--primary:#F4A9C8;--accent:#FFBD89;--success:#A4DABB;--error:#FFADA9;--line:#CDAEBA;--shadow:none}}
+
+*{box-sizing:border-box} [hidden]{display:none!important}
+html{background:var(--paper);color:var(--ink)} body{margin:0;font:1rem/1.55 var(--type-body);overflow-wrap:anywhere}
+a{color:var(--primary);text-underline-offset:.2em} :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap, .site-footer{width:min(100% - 2rem,72rem);margin-inline:auto}.skip{position:absolute;inset-inline-start:1rem;top:-8rem;background:var(--paper);z-index:2}.skip:focus{top:1rem}
+.mast{border-block-end:1px solid var(--line)}.mast nav,.links,.actions,.controls{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}.mast nav{justify-content:space-between;padding-block:.75rem}.brand img{display:block;max-width:55vw;width:12rem;height:auto}
+.links a,.button,button,select,summary{min-block-size:44px}.links a,.button,button,summary{padding:.55rem .8rem}
+.button,button, input:not([type=checkbox]):not([type=radio]),select,textarea{font:inherit;border:1px solid var(--primary);border-radius:var(--control);background:var(--paper);color:var(--primary)}
+.button,button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-weight:700;text-decoration:none}
+.primary,button[aria-pressed=true]{background:var(--primary);color:var(--paper)} summary{cursor:pointer;font-weight:700;color:var(--primary)}
+h1,h2,h3{font-family:var(--type-display);font-weight:var(--type-displayWeight);letter-spacing:var(--type-displayTracking);font-variant-numeric:var(--type-displayNumerals);line-height:1.13}
+h1{font-size:clamp(2.4rem,5.9vw,5.15rem);margin:.15em 0}h2{font-size:clamp(1.65rem,3vw,2.55rem);margin-block:0 .65em}
+:lang(ar) :is(h1,h2,h3),html[lang=ar] body{font-family:var(--type-arabic);letter-spacing:normal;line-height:1.5}
+code,pre,[data-value]{font-family:var(--type-data);font-variant-numeric:var(--type-dataNumerals);direction:ltr;unicode-bidi:isolate}pre{white-space:pre-wrap;overflow-wrap:anywhere;border-inline-start:3px solid var(--primary);padding:.7rem;margin-block:.5rem;text-align:start}
+.hero{padding-block:clamp(1.75rem,5vw,4rem);border-block-end:2px solid var(--primary)}.hero>*{min-width:0}
+.lead{font-size:1.15rem;max-width:55ch}.stage{margin:0;border-block:2px solid var(--line)}.stage svg text{font-family:var(--type-body)} :lang(ar) .stage svg text{font-family:var(--type-arabic);direction:ltr} .stage svg{display:block;width:100%;height:auto}.guide{fill:none;stroke:var(--line);stroke-width:2}
+.hero-replay{margin-block:.5rem}
+.content>section{margin-block:clamp(2rem,5vw,4rem);scroll-margin-block-start:1rem}
+.strategy-grid,.stages,.pair,.review-scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+article,.review-box,.board,.pair>div,.scope-key{border:1px solid var(--line);padding:1rem;border-radius:var(--surface);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{padding:.5rem;border:1px solid var(--line);text-align:start;vertical-align:top}caption{text-align:start;padding:.5rem 0}
+mark{background:none;color:var(--error);text-decoration:underline;text-decoration-thickness:.15em;text-underline-offset:.13em}
+[data-difference]{outline:2px solid var(--accent);outline-offset:-3px;color:var(--accent)}
+fieldset{margin:1rem 0;padding:1rem;min-inline-size:0;border:1px solid var(--line)}
+fieldset label,.practice label{display:block;padding:.35rem 0}input,select,textarea{max-inline-size:100%;min-block-size:44px}input[type=checkbox],input[type=radio]{min-block-size:0;accent-color:var(--primary)}
+.practice{margin-block:1.2rem}.practice input{display:block;width:min(100%,30rem)}.practice pre{min-block-size:4rem}
+.site-footer{border-block-start:1px solid var(--line);font-size:.9rem;padding-block:1rem 2rem}.site-footer small{display:block}
+.sr,.mkf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#blue-ocean{--blue-ocean-ink:var(--ink);--blue-ocean-surface:var(--paper);outline:1px solid var(--line)}
+#blue-ocean .bo-card{--bo-line:var(--line);--bo-tint:var(--paper);border-radius:var(--surface);box-shadow:var(--shadow)}
+#blue-ocean .bo-primary{color:var(--primary)} #blue-ocean .bo-axis{--bo-line:var(--line)} #blue-ocean .bo-label{font-family:var(--type-body)}
+.arcade{padding-block:2rem}.arcade h1{font-size:clamp(2.3rem,6vw,4.5rem)}.clock{font-variant-numeric:tabular-nums}.board{margin-block:1rem}.board legend{font-weight:700}.board label{display:flex;align-items:center;min-height:44px;gap:.5rem}.board select{display:block;width:100%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero-replay{display:none}}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:1.5rem}.hero h1{max-width:13ch}.proof-rail{margin:1rem 0}.proof-rail div{border-block-start:1px solid var(--line);padding:.45rem 0}.proof-rail dt{font-weight:700}.proof-rail dd{margin:0}.strategy-grid article{border-width:2px 0 0}@media(max-width:50rem){.hero{grid-template-columns:1fr}}
+.stage.playing .slug{animation:seat .62s var(--ease) both}.stage.playing .tick{animation:resolve .14s var(--reveal) both}.stage.playing .a{animation-delay:.62s}.stage.playing .b{animation-delay:.72s}.stage.playing .c{animation-delay:.82s}@keyframes seat{0%,29%{transform:translateY(-34px)}100%{transform:translateY(0)}}@keyframes resolve{from{opacity:0}to{opacity:1}}</style><style>@media(prefers-color-scheme:dark){.brand img{background:#FFF7EC}}</style></head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <nav class="wrap" aria-label="Main navigation">
+    <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciICB2aWV3Qm94PSIwIDAgMzg1IDY2IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPjx0aXRsZSBpZD0idGl0bGUiPkF0dGVzdFdyaWdodDwvdGl0bGU+PHN0eWxlPnN2Z3stLXBhcGVyOiNGRkY3RUM7LS1pbms6IzMwMjIzMTstLXByaW1hcnk6IzY4MjM0NDstLWFjY2VudDojODI0MDE4Oy0tc3VjY2VzczojMjI1ODNFOy0tZXJyb3I6IzhBMjkyRDstLWxpbmU6IzY4NDk1MX08L3N0eWxlPjx0ZXh0IHg9IjgiIHk9IjQ2IiBmaWxsPSJ2YXIoLS1pbmspIiBmb250LWZhbWlseT0iR2VvcmdpYSwgJ1RpbWVzIE5ldyBSb21hbicsIHNlcmlmIiBmb250LXNpemU9IjQwIiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iLTAuMDM1ZW0iPkF0dGVzdFdyaWdodDwvdGV4dD48L3N2Zz4K" alt="AttestWright"></a>
+    <div class="links"><a href="#try">Open the browser demo</a><a href="#strategy">Workflow</a><a href="#limits">Limits</a></div>
+  </nav>
+</header>
+<main id="main" tabindex="-1" class="wrap">
+  <header class="hero">
+    <div>
+      <p class="release"><bdi dir="ltr">v0.1.0</bdi></p>
+      <h1>Review a release claim against signed test evidence</h1>
+      <p class="lead">AttestWright checks a marked release claim against a signed JUnit summary and a reviewer-selected artifact.</p>
+      <div class="actions"><a class="button primary" href="#try">Open the browser demo</a><a class="button" href="#verify">Read the CLI workflow</a></div><dl class="proof-rail"><div><dt>Claim</dt><dd>The synthetic test report shows no failures.</dd></div><div><dt>Signed summary</dt><dd>JUnit test summary</dd></div><div><dt>Selected artifact</dt><dd>Release file selected by the reviewer</dd></div></dl><p>You judge whether the evidence supports the wording.</p></div><div><figure class="stage"><svg viewBox="0 0 540 380" role="img" aria-labelledby="scene-title"><title id="scene-title">An offset claim strip seats beside a fixed evidence rail.</title><path class="guide" d="M42 64h38m-19-19v38m411 235h38m-19-19v38M105 301h337M105 77h337"/><path fill="var(--primary)" d="M96 102h199v12H108v135H96zm345 42h12v119H161v-12h280z"/><g class="slug"><rect x="132" y="134" width="187" height="94" fill="var(--primary)"/><text x="152" y="172" fill="var(--paper)" font-size="24">Claim strip</text><path d="M152 193h108" stroke="var(--paper)" stroke-width="3"/></g><path class="guide" d="M344 136h78m-78 42h78m-78 42h78"/><g stroke="var(--accent)" stroke-width="6"><path class="tick a" d="M345 139v-11"/><path class="tick b" d="M345 181v-11"/><path class="tick c" d="M345 223v-11"/></g><text x="106" y="327" fill="var(--ink)" font-size="18">Proof sheet / illustrative</text></svg></figure><button type="button" class="hero-replay" hidden>Replay illustration</button></div>
+  </header>
+  <div class="content">
+<section id="try" aria-labelledby="try-title"><h2 id="try-title">An edited claim changes the verdict</h2><p>Browser fixture · expected verdicts</p><p>Choose a sample, then review its fixture values and expected verdict.</p><div class="controls" id="sample-controls" hidden><button type="button" data-sample="0" aria-pressed="false">Original claim</button><button type="button" data-sample="1" aria-pressed="true">Edited claim</button></div><pre lang="en" id="claim">The synthetic test report shows <mark>complete coverage</mark>.</pre><p>Signed JUnit summary · Selected artifact</p><div class="pair"><div><strong>Fixture digest in signed statement</strong><p><code>ff19a4b6159fd2da3693cefb1765d786bcd65776bf4ea5a62fca543d1c6928a0</code></p></div><div><strong>Precomputed digest for selected claim</strong><p><code id="candidate">1b35af33bf169087e2b2ace0128630eb32cede389670cee0dd8bbb3e98f60fe4</code></p></div></div><p id="fixture-status" role="status"><bdi dir="ltr">TAMPERED / CLAIM_DIGEST_MISMATCH</bdi> · The claim changed. The signed summary and selected artifact stayed fixed. Review whether the summary supports the wording.</p><noscript><p>Original claim expected verdict · <bdi dir="ltr">VERIFIED</bdi> · The claim digest matches the signed statement.</p></noscript><p>The browser displays precomputed fixture digests and expected verdicts. Run the local CLI to verify the signed claim with the supplied key.</p><details><summary>What does VERIFIED cover?</summary><p>Signature under the supplied key, claim body, artifact bytes and summary policy.</p><details class="scope-key"><summary>Who trusts the key?</summary><p><code>Ed25519</code> · Supplied public key</p><pre dir="ltr" lang="en">-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEA/ccmSefrwvbLLuTANntJq/MpOap4LneSBj6CcdX/Kqo=
+-----END PUBLIC KEY-----</pre><div class="review-scope"><div><strong>Checked by the verifier</strong><p>Signature, claim, artifact and summary policy.</p></div><div><strong>Reviewed by you</strong><p>Signer trust · Report provenance · Wording supported by the evidence</p></div></div></details></details><section class="practice"><h3>Review checklist</h3><fieldset id="review-checks"><legend>Checks to complete</legend><label><input type="checkbox"> Signer trust</label><label><input type="checkbox"> Report provenance</label><label><input type="checkbox"> Wording supported by the evidence</label></fieldset><div id="practice-controls" hidden><p>Save records your checklist selections. Practice details stay in this tab until you export them.</p><label>Fictional claim<input id="practice-name" maxlength="120" dir="auto"></label><label>Mock evidence <select id="practice-a"><option>JUnit</option><option>Artifact</option></select></label><label><input id="practice-details" type="checkbox"> Include practice details</label><h4>Text card preview</h4><pre id="practice-preview" dir="auto"></pre><div class="controls"><button type="button" id="practice-save">Save on this device</button><button type="button" id="practice-delete">Delete saved checklist</button><button type="button" id="practice-export">Download text card</button></div><p id="practice-status" role="status"></p></div><script>(function practiceClient(config) {
+  const byId = id => document.getElementById(id);
+  const key = (config.proof ? 'attestwright' : 'mirroredrelease')+'-review-v5';
+  const checks = [...byId('review-checks').querySelectorAll('input')];
+  const controls = byId('practice-controls');
+  const preview = byId('practice-preview');
+  const status = byId('practice-status');
+  const get = id => byId('practice-'+id);
+  let revision = 0;
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(saved)) checks.forEach((box,i)=> { box.checked = saved[i] === true; });
+  } catch {}
+  async function describe(value) {
+    const bytes = new TextEncoder().encode(value);
+    try {
+      const digest = await crypto.subtle.digest('SHA-256',bytes);
+      return bytes.length+' '+config.bytes+' · '+Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
+    } catch {
+      return bytes.length+' '+config.bytes+' · '+config.unavailable;
+    }
+  }
+  async function render() {
+    const latest = ++revision;
+    const lines = [config.label,...checks.map((box,i)=>(box.checked?'[x] ':'[ ] ')+config.fields[i])];
+    get('export').disabled = true;
+    if (get('details').checked) {
+      lines.push(get('name').value);
+      if (config.proof) lines.push(get('a').value);
+      else lines.push(...await Promise.all([describe(get('a').value),describe(get('b').value)]));
+    }
+    if (latest !== revision) return;
+    preview.textContent = lines.join('\n');
+    get('export').disabled = false;
+  }
+  controls.addEventListener('input',render);
+  checks.forEach(box=>box.addEventListener('change',render));
+  get('save').addEventListener('click',()=>{
+    try {
+      localStorage.setItem(key,JSON.stringify(checks.map(box=>box.checked)));
+      status.textContent = config.saved;
+    } catch { status.textContent = config.error; }
+  });
+  get('delete').addEventListener('click',()=>{
+    try {
+      localStorage.removeItem(key);
+      checks.forEach(box=>{ box.checked = false; });
+      render();
+      status.textContent = config.deleted;
+    } catch { status.textContent = config.error; }
+  });
+  get('export').addEventListener('click',()=>{
+    const url = URL.createObjectURL(new Blob([preview.textContent],{type:'text/plain;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'practice-card.txt';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  controls.hidden = false;
+  render();
+})({"proof":true,"label":"Practice sample","fields":["Signer trust","Report provenance","Wording supported by the evidence"],"saved":"Checklist saved.","deleted":"Saved checklist deleted.","error":"Local storage is unavailable.","bytes":"UTF-8 bytes","unavailable":"SHA-256 unavailable in this browser context."});</script></section><script>(function labClient(config) {
+  const byId = id => document.getElementById(id);
+  const controls = byId('sample-controls');
+  const choices = [...controls.querySelectorAll('button')];
+  const candidate = byId('candidate');
+  const answer = byId('answer');
+  let current = 1;
+  function render(index) {
+    current = index;
+    choices.forEach((button,i) => button.setAttribute('aria-pressed', i === index));
+    candidate.textContent = config.digests[index];
+    if (config.proof) {
+      const field = document.createElement(index ? 'mark' : 'span');
+      field.textContent = index ? 'complete coverage' : 'no failures';
+      byId('claim').replaceChildren('The synthetic test report shows ',field,'.');
+    } else {
+      byId('digest-row').toggleAttribute('data-difference',Boolean(index));
+      if (index) candidate.append(' · ',config.different);
+      answer.textContent = '';
+    }
+    const result = document.createElement('bdi');
+    result.dir = 'ltr';
+    result.textContent = config.verdicts[index];
+    byId('fixture-status').replaceChildren(result,' · '+config.notes[index]);
+  }
+  choices.forEach((button,i) => button.addEventListener('click',() => render(i)));
+  document.querySelectorAll('[data-guess]').forEach(button => button.addEventListener('click',() => {
+    answer.textContent = current ? config.answer : config.showDrift;
+  }));
+  render(0);
+  controls.hidden = false;
+})({"proof":true,"digests":["ff19a4b6159fd2da3693cefb1765d786bcd65776bf4ea5a62fca543d1c6928a0","1b35af33bf169087e2b2ace0128630eb32cede389670cee0dd8bbb3e98f60fe4"],"verdicts":["VERIFIED","TAMPERED / CLAIM_DIGEST_MISMATCH"],"notes":["The claim digest matches the signed statement.","The claim changed. The signed summary and selected artifact stayed fixed. Review whether the summary supports the wording."],"answer":"SHA-256 gives it away. Equal byte counts can contain different bytes.","showDrift":"Select Drift to compare the changed file.","different":"Different"});</script></section>
+<section id="strategy" aria-labelledby="strategy-title">
+<h2 id="strategy-title">Where it fits in release review</h2>
+<div class="strategy-grid">
+<article><h3>Who it’s for</h3><p>Release reviewers who already receive signed test summaries and select the artifact they want to check. Ideal customer fit is UNPROVEN.</p></article>
+<article><h3>The review problem</h3><p>A marked release claim can change after the evidence was signed. Reviewers need to tell whether the current wording and chosen artifact still match the evidence.</p></article>
+<article><h3>When to use it</h3><p>Before relying on a claim that may have been edited after signing. Market urgency is UNPROVEN.</p></article>
+<article><h3>Compared with a manual evidence review</h3><p>The verifier checks signature, bindings and summary policy together. The reviewer still judges the signer, provenance and whether the summary supports the wording.</p></article>
+<article><h3>Where the verdict stops</h3><p>A passing summary does not establish coverage, test execution or signer trust. Runtime and host behavior are UNPROVEN.</p></article>
+<article><h3>How it works</h3><p>3 steps</p><ol><li>Collect the test summary and bind it to the marked claim and selected artifact.</li><li>Have an external signer sign the statement, then embed the envelope in a Markdown copy.</li><li>Verify the signature under the supplied key, the bindings and the summary policy.</li></ol></article>
+</div>
+<div><h3>Frequently asked questions</h3><details><summary>Does embedding verify the signature?</summary><p>Embedding checks the envelope framing, schema and claim binding. Signature verification happens in verify under the supplied public key.</p></details><details><summary>Does VERIFIED establish that the wording is justified?</summary><p>The reviewer decides whether the signed summary supports the claim.</p></details></div>
+</section>
+<section id="blue-ocean" lang="en" dir="ltr" aria-labelledby="bo-attestwright-heading">
+  <style>
+#blue-ocean {
+  --bo-ink: var(--blue-ocean-ink, CanvasText);
+  --bo-line: color-mix(in srgb, var(--bo-ink) 65%, transparent);
+  --bo-tint: color-mix(in srgb, var(--accent, #8067d9) 10%, Canvas);
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  color: var(--bo-ink);
+  background: var(--blue-ocean-surface, Canvas);
+  text-align: start;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+#blue-ocean :is(h2, h3, h4, p, figure, dl) { margin: 0; }
+#blue-ocean h3 { margin-block: 1.5rem .65rem; }
+#blue-ocean .bo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+}
+#blue-ocean .bo-card {
+  padding: 1rem;
+  border: 1px solid var(--bo-line);
+  border-inline-start: .25rem solid var(--accent, #8067d9);
+  border-radius: .65rem;
+  background: var(--bo-tint);
+}
+#blue-ocean .bo-card ul { margin: .5rem 0 0; padding-inline-start: 1.25rem; }
+#blue-ocean svg { display: block; inline-size: 100%; max-inline-size: 45rem; margin-block: .65rem; }
+#blue-ocean .bo-axis { stroke: var(--bo-line); }
+#blue-ocean .bo-label { fill: currentColor; font: 15px system-ui, sans-serif; }
+#blue-ocean .bo-series {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#blue-ocean .bo-primary { stroke-width: 3.5; }
+#blue-ocean .bo-dash { stroke-dasharray: 9 6; }
+#blue-ocean .bo-dot { stroke-dasharray: 1 6; }
+#blue-ocean .bo-key { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; list-style: none; padding: 0; }
+#blue-ocean .bo-key li { display: flex; align-items: center; gap: .45rem; }
+#blue-ocean .bo-key-sample { inline-size: 2rem; flex: none; border-block-start: 3px solid currentColor; }
+#blue-ocean .bo-key-sample.bo-dash { border-block-start-style: dashed; }
+#blue-ocean .bo-key-sample.bo-dot { border-block-start-style: dotted; }
+#blue-ocean .bo-factors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .25rem 1.75rem; padding-inline-start: 1.75rem; }
+#blue-ocean table { border-collapse: collapse; inline-size: 100%; table-layout: fixed; }
+#blue-ocean caption { text-align: start; padding-block: .65rem; }
+#blue-ocean :is(th, td) { border: 1px solid var(--bo-line); padding: .4rem; text-align: start; vertical-align: top; }
+#blue-ocean summary { cursor: pointer; }
+#blue-ocean dt { font-weight: 700; }
+#blue-ocean dd { margin: 0 0 .55rem; }
+#blue-ocean .bo-note { margin-block-start: .6rem; }
+</style>
+  <header >
+    <h2 id="bo-attestwright-heading">Blue Ocean Strategy</h2>
+    <p><strong>Uncontested space sought.</strong> AttestWright is designed for release reviewers who need to check a marked claim against a signed JUnit summary and an artifact they select.</p>
+    <p class="bo-note">Verification and skill-host execution remain unproven.</p>
+  </header>
+  <h3>Four Actions</h3>
+  <div class="bo-grid">
+    <div class="bo-card">
+      <h4>Eliminate</h4>
+      <ul>
+        <li>Keep signer trust and report provenance in the reviewer’s hands.</li>
+        <li>Keep raw inputs out of the skill’s default response.</li>
+      </ul>
+    </div>
+    <div class="bo-card">
+      <h4>Reduce</h4>
+      <ul>
+        <li>Use one marked claim per verification request.</li>
+        <li>Summarize evidence through the reported status, reason, and available summary.</li>
+      </ul>
+    </div>
+    <div class="bo-card">
+      <h4>Raise</h4>
+      <ul>
+        <li>Check the signature against the supplied public key during verification.</li>
+        <li>Check the claim text, selected artifact bytes, and summary policy together.</li>
+      </ul>
+    </div>
+    <div class="bo-card">
+      <h4>Create</h4>
+      <ul>
+        <li>Bind an evidence envelope to the marked claim ID and digest during embedding.</li>
+        <li>Give explicitly requested skill checks a structured JSON result.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 id="bo-attestwright-canvas">Strategy Canvas</h3>
+  <figure aria-labelledby="bo-attestwright-canvas">
+    <figcaption>UNPROVEN — scores reflect the team’s judgment of each approach’s emphasis in the workflow shown. 0 means outside that focus and 4 means central to it.</figcaption>
+    <svg viewBox="0 0 616 213" aria-hidden="true" focusable="false">
+      <line class="bo-axis" x1="48" x2="568" y1="172" y2="172"/><text class="bo-label" x="24" y="177" text-anchor="middle">0</text>
+      <line class="bo-axis" x1="48" x2="568" y1="137" y2="137"/><text class="bo-label" x="24" y="142" text-anchor="middle">1</text>
+      <line class="bo-axis" x1="48" x2="568" y1="102" y2="102"/><text class="bo-label" x="24" y="107" text-anchor="middle">2</text>
+      <line class="bo-axis" x1="48" x2="568" y1="67" y2="67"/><text class="bo-label" x="24" y="72" text-anchor="middle">3</text>
+      <line class="bo-axis" x1="48" x2="568" y1="32" y2="32"/><text class="bo-label" x="24" y="37" text-anchor="middle">4</text>
+      <polyline class="bo-series bo-dot" points="48,137 152,137 256,32 360,67 464,32 568,32"/>
+      <polyline class="bo-series bo-dash" points="48,137 152,137 256,32 360,67 464,32 568,102"/>
+      <polyline class="bo-series bo-primary" points="48,32 152,32 256,32 360,32 464,172 568,172"/>
+      <text class="bo-label" x="48" y="200" text-anchor="middle">1</text>
+      <text class="bo-label" x="152" y="200" text-anchor="middle">2</text>
+      <text class="bo-label" x="256" y="200" text-anchor="middle">3</text>
+      <text class="bo-label" x="360" y="200" text-anchor="middle">4</text>
+      <text class="bo-label" x="464" y="200" text-anchor="middle">5</text>
+      <text class="bo-label" x="568" y="200" text-anchor="middle">6</text>
+    </svg>
+    <ul class="bo-key" aria-hidden="true">
+      <li><span class="bo-key-sample bo-primary"></span><bdi>AttestWright</bdi></li>
+      <li><span class="bo-key-sample bo-dash"></span><bdi>Sigstore Cosign attestations</bdi></li>
+      <li><span class="bo-key-sample bo-dot"></span><bdi>GitHub artifact attestations</bdi></li>
+    </ul>
+    <ol class="bo-factors" aria-hidden="true">
+      <li>Marked claim binding</li>
+      <li>Signed JUnit summary review</li>
+      <li>Artifact byte verification</li>
+      <li>Verification with local materials</li>
+      <li>General-purpose attestation workflow</li>
+      <li>CI-native provenance</li>
+    </ol>
+    <details>
+      <summary>View the canvas as a table</summary>
+      <table>
+        <caption>Unproven emphasis scores, from 0 to 4</caption>
+        <thead><tr><th scope="col">Competing factor</th><th scope="col"><bdi>AttestWright</bdi></th><th scope="col"><bdi>Sigstore Cosign attestations</bdi></th><th scope="col"><bdi>GitHub artifact attestations</bdi></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1. Marked claim binding</th><td>4</td><td>1</td><td>1</td></tr>
+          <tr><th scope="row">2. Signed JUnit summary review</th><td>4</td><td>1</td><td>1</td></tr>
+          <tr><th scope="row">3. Artifact byte verification</th><td>4</td><td>4</td><td>4</td></tr>
+          <tr><th scope="row">4. Verification with local materials</th><td>4</td><td>3</td><td>3</td></tr>
+          <tr><th scope="row">5. General-purpose attestation workflow</th><td>0</td><td>4</td><td>4</td></tr>
+          <tr><th scope="row">6. CI-native provenance</th><td>0</td><td>2</td><td>4</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </figure>
+  <h3>Three Strategy Tests</h3>
+  <dl>
+    <dt>Focus</dt>
+    <dd>One marked release claim and its supplied evidence.</dd>
+    <dt>Divergence</dt>
+    <dd>Review the claim text, selected artifact, and signed test summary in one check.</dd>
+    <dt>Compelling tagline</dt>
+    <dd>Check the claim against the signed test summary and the file in hand.</dd>
+  </dl>
+  <p class="bo-note"><strong>Who is not served.</strong> Teams that need the tool to establish signer trust or decide whether evidence justifies the wording need a separate review.</p>
+</section>
+
+    <section id="demo" class="demo" aria-labelledby="demo-title">
+      <h2 id="demo-title">Expected synthetic results</h2>
+      <dl class="results">
+        <div><dt>Original synthetic claim</dt><dd><bdi dir="ltr"><code>VERIFIED</code></bdi> · Exit <bdi>0</bdi></dd></div>
+        <div><dt>After editing the claim</dt><dd><bdi dir="ltr"><code>TAMPERED / CLAIM_DIGEST_MISMATCH</code></bdi> · Exit <bdi>1</bdi></dd></div>
+      </dl>
+      <p>CLI output, demo timing, packaging, and skill host compatibility are <strong>UNPROVEN</strong>.</p>
+      <details>
+        <summary>Show demo commands</summary>
+        <p>From the product root, replace EXE with the absolute path to a trusted local OpenSSL executable outside the demo data directory. On Windows, use <code>py -3 -I</code> in place of <code>python3 -I</code>. Add <code>--format json</code> for the structured result.</p>
+        <pre dir="ltr" lang="en"><code>python3 -I skills/attestwright/scripts/attestwright.py demo --openssl "EXE"
+python3 -I skills/attestwright/scripts/attestwright.py demo --openssl "EXE" --stage tampered</code></pre>
+      </details>
+    </section>
+    <section id="verify" class="guide">
+      <h2>Verify a claim</h2>
+      <div>
+        <p>Use when explicitly requested.</p>
+        <pre dir="ltr" lang="en"><code>Use $attestwright to verify this claim.</code></pre>
+        <p>The CLI targets Python 3.11+ and uses a separately supplied local OpenSSL executable for Ed25519 verification.</p>
+        <ol><li><strong>Collect</strong> — Derive a JUnit summary and bind claim and artifact digests.</li><li><strong>Embed</strong> — Insert an externally signed envelope into a Markdown copy.</li><li><strong>Verify</strong> — Check the Ed25519 signature, bindings, and summary policy.</li></ol>
+        <p><code>embed</code> checks DSSE framing, statement schema, and claim ID and digest binding. Signature verification uses <code>verify</code> with the supplied public key.</p>
+        <p><code>VERIFIED</code> covers the signature under the supplied key, the claim body, the selected artifact bytes, and the summary policy. The reviewer judges signer trust, report provenance, and whether the evidence supports the claim wording.</p>
+      </div>
+    </section>
+    <section id="limits" class="guide">
+      <h2>What’s still unproven</h2>
+      <div>
+        <p><strong>UNPROVEN</strong> — CLI, interoperability, filesystem protections, and platform compatibility.</p>
+        <p><strong>UNPROVEN</strong> — Synthetic demo, packaging, and host installation.</p>
+        <p>Runtime compatibility, runtime and host behavior, and end-to-end verification remain <strong>UNPROVEN</strong>.</p>
+        <p>Apache-2.0 license · v0.1.0</p>
+      </div>
+    </section>
+
+
+</div>
+</main>
+
+<footer class="site-footer"><p>Apache-2.0 license · v0.1.0</p><div class="links"></div><small>Part of OmniMesh</small></footer>
+
+
+<script>(function sceneClient() {
+  const stage = document.querySelector('.stage');
+  const replay = document.querySelector('.hero-replay');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const settle = () => stage.classList.remove('playing');
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry])=>{ if (!entry.isIntersecting) settle(); }).observe(stage);
+  }
+  replay.hidden = false;
+  replay.addEventListener('click',()=>{
+    settle();
+    if (reduced.matches || document.hidden) return;
+    void stage.offsetWidth;
+    stage.classList.add('playing');
+  });
+  document.addEventListener('visibilitychange',()=>{ if (document.hidden) settle(); });
+  reduced.addEventListener('change',settle);
+})();(function launchClient() {
+  document.querySelectorAll('[data-launch-url]').forEach(link=>{
+    const url = link.dataset.launchUrl;
+    if (!url.includes('OWNER-'+'PLACEHOLDER')) {
+      link.href = url;
+      link.hidden = false;
+    }
+  });
+  const install = document.getElementById('launch-install');
+  if (install && !install.dataset.command.includes('<'+'owner'+'>')) {
+    install.querySelector('code').textContent = install.dataset.command;
+    install.hidden = false;
+  }
+})();</script></body>
+</html>

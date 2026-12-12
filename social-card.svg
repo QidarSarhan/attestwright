@@ -1,16 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
-<title id="title">AttestWright — Review a release claim against signed test evidence</title>
-<rect width="1200" height="630" fill="#F4F7FC"/>
-<rect x="740" y="64" width="396" height="502" fill="#DCE8FA" stroke="#63769A"/>
-<path d="M740 315h396M938 64v502" stroke="#63769A" stroke-dasharray="3 7"/>
-<path d="m796 315 86-86h105l86 86-86 86H882Z" fill="#FFFFFF" stroke="#63769A" stroke-width="2"/>
-<g transform="translate(810 187) scale(16)"><path d="M1 8 8 1l7 7-7 7Z" fill="#253D91"/><path d="m4 8 3 3 5-5-1.5-1.5L7 8 5.5 6.5Z" fill="#FFFFFF"/></g>
-<g transform="translate(64 76) scale(3)"><path d="M1 8 8 1l7 7-7 7Z" fill="#253D91"/><path d="m4 8 3 3 5-5-1.5-1.5L7 8 5.5 6.5Z" fill="#FFFFFF"/></g>
-<g font-family="system-ui,sans-serif" fill="#17233E">
-  <text x="127" y="112" font-size="32" font-weight="700">AttestWright</text>
-  <text x="64" y="263" font-size="58" font-weight="700">Review a release claim</text>
-  <text x="64" y="336" font-size="52" font-weight="700" fill="#253D91">against signed</text>
-  <text x="64" y="401" font-size="52" font-weight="700" fill="#253D91">test evidence.</text>
-  <text x="64" y="558" font-size="24" fill="#425473">0.1.0 · Unreleased</text>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title"><title id="title">AttestWright — Set the claim beside the evidence.</title><style>svg{--paper:#FFF7EC;--ink:#302231;--primary:#682344;--accent:#824018;--success:#22583E;--error:#8A292D;--line:#684951}</style><rect width="1200" height="630" fill="var(--paper)"/><g transform="translate(72 54) scale(1.25)"><path fill="var(--primary)" d="M3 4h19v4H7v10H3zm26 10v14H10v-4h15V14z"/><path fill="var(--accent)" d="M10 11h12v10H10z"/></g><text x="128" y="85" fill="var(--ink)" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="700" letter-spacing="-0.035em">AttestWright</text><g transform="translate(589 126) scale(1.02)"><path fill="none" stroke="var(--line)" stroke-width="2" d="M42 64h38m-19-19v38m411 235h38m-19-19v38M105 301h337M105 77h337"/><path fill="var(--primary)" d="M96 102h199v12H108v135H96zm345 42h12v119H161v-12h280z"/><g class="slug"><rect x="132" y="134" width="187" height="94" fill="var(--primary)"/><text x="152" y="172" fill="var(--paper)" font-size="24">Claim strip</text><path d="M152 193h108" stroke="var(--paper)" stroke-width="3"/></g><path fill="none" stroke="var(--line)" stroke-width="2" d="M344 136h78m-78 42h78m-78 42h78"/><g stroke="var(--accent)" stroke-width="6"><path class="tick a" d="M345 139v-11"/><path class="tick b" d="M345 181v-11"/><path class="tick c" d="M345 223v-11"/></g><text x="106" y="327" fill="var(--ink)" font-size="18">Proof sheet / illustrative</text></g><text x="72" y="258"  fill="var(--ink)" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="700" letter-spacing="-0.035em"><tspan x="72">Set the claim beside</tspan><tspan x="72" dy="75.24">the evidence.</tspan></text><text x="72" y="586" fill="var(--ink)" font-family="system-ui, sans-serif" font-size="17">OmniMesh</text></svg>

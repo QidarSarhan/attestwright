@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="title">
-<title id="title">AttestWright</title>
-<g transform="scale(3)"><path d="M1 8 8 1l7 7-7 7Z" fill="#253D91"/><path d="m4 8 3 3 5-5-1.5-1.5L7 8 5.5 6.5Z" fill="#FFFFFF"/></g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 410 64" role="img" aria-labelledby="title"><title id="title">AttestWright</title><style>svg{--paper:#FFF7EC;--ink:#302231;--primary:#682344;--accent:#824018;--success:#22583E;--error:#8A292D;--line:#684951}</style><g transform="translate(8 8) scale(1.5)"><path fill="var(--primary)" d="M3 4h19v4H7v10H3zm26 10v14H10v-4h15V14z"/><path fill="var(--accent)" d="M10 11h12v10H10z"/></g><text x="68" y="44" fill="var(--ink)" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" letter-spacing="-0.035em">AttestWright</text></svg>

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AttestWright — راجع ادعاءً بشأن إصدار بالاستناد إلى أدلة اختبار موقّعة</title>
+<meta name="description" content="راجع ادعاءً بشأن إصدار بالاستناد إلى أدلة اختبار موقّعة">
+
+
+
+
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPjx0aXRsZSBpZD0idGl0bGUiPkF0dGVzdFdyaWdodDwvdGl0bGU+PHN0eWxlPnN2Z3stLXBhcGVyOiNGRkY3RUM7LS1pbms6IzMwMjIzMTstLXByaW1hcnk6IzY4MjM0NDstLWFjY2VudDojODI0MDE4Oy0tc3VjY2VzczojMjI1ODNFOy0tZXJyb3I6IzhBMjkyRDstLWxpbmU6IzY4NDk1MX08L3N0eWxlPjxwYXRoIGZpbGw9InZhcigtLXByaW1hcnkpIiBkPSJNMyA0aDE5djRIN3YxMEgzem0yNiAxMHYxNEgxMHYtNGgxNVYxNHoiLz48cGF0aCBmaWxsPSJ2YXIoLS1hY2NlbnQpIiBkPSJNMTAgMTFoMTJ2MTBIMTB6Ii8+PC9zdmc+Cg==" type="image/svg+xml">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>:root{color-scheme:light dark;--paper:#FFF7EC;--ink:#302231;--primary:#682344;--accent:#824018;--success:#22583E;--error:#8A292D;--line:#684951;--shadow:3px 3px 0 #351A2E;--type-display:Georgia, 'Times New Roman', serif;--type-body:system-ui, 'Segoe UI', sans-serif;--type-arabic:Tahoma, 'Segoe UI', Arial, sans-serif;--type-data:ui-monospace, Consolas, 'Courier New', monospace;--type-displayWeight:700;--type-displayTracking:-0.035em;--type-displayNumerals:oldstyle-nums proportional-nums;--type-dataNumerals:tabular-nums lining-nums;--surface:0px;--control:0px;--ease:cubic-bezier(.2,.72,.22,1);--reveal:linear;--hero-duration:960ms;--interaction:140ms}
+@media(prefers-color-scheme:dark){:root{--paper:#241823;--ink:#FFF0DB;--primary:#F4A9C8;--accent:#FFBD89;--success:#A4DABB;--error:#FFADA9;--line:#CDAEBA;--shadow:none}}
+
+*{box-sizing:border-box} [hidden]{display:none!important}
+html{background:var(--paper);color:var(--ink)} body{margin:0;font:1rem/1.55 var(--type-body);overflow-wrap:anywhere}
+a{color:var(--primary);text-underline-offset:.2em} :focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap, .site-footer{width:min(100% - 2rem,72rem);margin-inline:auto}.skip{position:absolute;inset-inline-start:1rem;top:-8rem;background:var(--paper);z-index:2}.skip:focus{top:1rem}
+.mast{border-block-end:1px solid var(--line)}.mast nav,.links,.actions,.controls{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}.mast nav{justify-content:space-between;padding-block:.75rem}.brand img{display:block;max-width:55vw;width:12rem;height:auto}
+.links a,.button,button,select,summary{min-block-size:44px}.links a,.button,button,summary{padding:.55rem .8rem}
+.button,button, input:not([type=checkbox]):not([type=radio]),select,textarea{font:inherit;border:1px solid var(--primary);border-radius:var(--control);background:var(--paper);color:var(--primary)}
+.button,button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-weight:700;text-decoration:none}
+.primary,button[aria-pressed=true]{background:var(--primary);color:var(--paper)} summary{cursor:pointer;font-weight:700;color:var(--primary)}
+h1,h2,h3{font-family:var(--type-display);font-weight:var(--type-displayWeight);letter-spacing:var(--type-displayTracking);font-variant-numeric:var(--type-displayNumerals);line-height:1.13}
+h1{font-size:clamp(2.4rem,5.9vw,5.15rem);margin:.15em 0}h2{font-size:clamp(1.65rem,3vw,2.55rem);margin-block:0 .65em}
+:lang(ar) :is(h1,h2,h3),html[lang=ar] body{font-family:var(--type-arabic);letter-spacing:normal;line-height:1.5}
+code,pre,[data-value]{font-family:var(--type-data);font-variant-numeric:var(--type-dataNumerals);direction:ltr;unicode-bidi:isolate}pre{white-space:pre-wrap;overflow-wrap:anywhere;border-inline-start:3px solid var(--primary);padding:.7rem;margin-block:.5rem;text-align:start}
+.hero{padding-block:clamp(1.75rem,5vw,4rem);border-block-end:2px solid var(--primary)}.hero>*{min-width:0}
+.lead{font-size:1.15rem;max-width:55ch}.stage{margin:0;border-block:2px solid var(--line)}.stage svg text{font-family:var(--type-body)} :lang(ar) .stage svg text{font-family:var(--type-arabic);direction:ltr} .stage svg{display:block;width:100%;height:auto}.guide{fill:none;stroke:var(--line);stroke-width:2}
+.hero-replay{margin-block:.5rem}
+.content>section{margin-block:clamp(2rem,5vw,4rem);scroll-margin-block-start:1rem}
+.strategy-grid,.stages,.pair,.review-scope{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+article,.review-box,.board,.pair>div,.scope-key{border:1px solid var(--line);padding:1rem;border-radius:var(--surface);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{padding:.5rem;border:1px solid var(--line);text-align:start;vertical-align:top}caption{text-align:start;padding:.5rem 0}
+mark{background:none;color:var(--error);text-decoration:underline;text-decoration-thickness:.15em;text-underline-offset:.13em}
+[data-difference]{outline:2px solid var(--accent);outline-offset:-3px;color:var(--accent)}
+fieldset{margin:1rem 0;padding:1rem;min-inline-size:0;border:1px solid var(--line)}
+fieldset label,.practice label{display:block;padding:.35rem 0}input,select,textarea{max-inline-size:100%;min-block-size:44px}input[type=checkbox],input[type=radio]{min-block-size:0;accent-color:var(--primary)}
+.practice{margin-block:1.2rem}.practice input{display:block;width:min(100%,30rem)}.practice pre{min-block-size:4rem}
+.site-footer{border-block-start:1px solid var(--line);font-size:.9rem;padding-block:1rem 2rem}.site-footer small{display:block}
+.sr,.mkf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#blue-ocean{--blue-ocean-ink:var(--ink);--blue-ocean-surface:var(--paper);outline:1px solid var(--line)}
+#blue-ocean .bo-card{--bo-line:var(--line);--bo-tint:var(--paper);border-radius:var(--surface);box-shadow:var(--shadow)}
+#blue-ocean .bo-primary{color:var(--primary)} #blue-ocean .bo-axis{--bo-line:var(--line)} #blue-ocean .bo-label{font-family:var(--type-body)}
+.arcade{padding-block:2rem}.arcade h1{font-size:clamp(2.3rem,6vw,4.5rem)}.clock{font-variant-numeric:tabular-nums}.board{margin-block:1rem}.board legend{font-weight:700}.board label{display:flex;align-items:center;min-height:44px;gap:.5rem}.board select{display:block;width:100%}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero-replay{display:none}}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:1.5rem}.hero h1{max-width:13ch}.proof-rail{margin:1rem 0}.proof-rail div{border-block-start:1px solid var(--line);padding:.45rem 0}.proof-rail dt{font-weight:700}.proof-rail dd{margin:0}.strategy-grid article{border-width:2px 0 0}@media(max-width:50rem){.hero{grid-template-columns:1fr}}
+.stage.playing .slug{animation:seat .62s var(--ease) both}.stage.playing .tick{animation:resolve .14s var(--reveal) both}.stage.playing .a{animation-delay:.62s}.stage.playing .b{animation-delay:.72s}.stage.playing .c{animation-delay:.82s}@keyframes seat{0%,29%{transform:translateY(-34px)}100%{transform:translateY(0)}}@keyframes resolve{from{opacity:0}to{opacity:1}}</style><style>@media(prefers-color-scheme:dark){.brand img{background:#FFF7EC}}</style></head>
+<body id="top">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="mast">
+  <nav class="wrap" aria-label="التنقّل الرئيسي">
+    <a class="brand" href="#top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciICB2aWV3Qm94PSIwIDAgMzg1IDY2IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUiPjx0aXRsZSBpZD0idGl0bGUiPkF0dGVzdFdyaWdodDwvdGl0bGU+PHN0eWxlPnN2Z3stLXBhcGVyOiNGRkY3RUM7LS1pbms6IzMwMjIzMTstLXByaW1hcnk6IzY4MjM0NDstLWFjY2VudDojODI0MDE4Oy0tc3VjY2VzczojMjI1ODNFOy0tZXJyb3I6IzhBMjkyRDstLWxpbmU6IzY4NDk1MX08L3N0eWxlPjx0ZXh0IHg9IjgiIHk9IjQ2IiBmaWxsPSJ2YXIoLS1pbmspIiBmb250LWZhbWlseT0iR2VvcmdpYSwgJ1RpbWVzIE5ldyBSb21hbicsIHNlcmlmIiBmb250LXNpemU9IjQwIiBmb250LXdlaWdodD0iNzAwIiBsZXR0ZXItc3BhY2luZz0iLTAuMDM1ZW0iPkF0dGVzdFdyaWdodDwvdGV4dD48L3N2Zz4K" alt="AttestWright"></a>
+    <div class="links"><a href="#try">جرّب المثال في المتصفح</a><a href="#strategy">آلية العمل</a><a href="#limits">الحدود</a></div>
+  </nav>
+</header>
+<main id="main" tabindex="-1" class="wrap">
+  <header class="hero">
+    <div>
+      <p class="release"><bdi dir="ltr">v0.1.0</bdi></p>
+      <h1>راجع ادعاءً بشأن إصدار بالاستناد إلى أدلة اختبار موقّعة</h1>
+      <p class="lead">يتحقّق <bdi lang="en">AttestWright</bdi> من ادعاء محدّد بعلامة في الإصدار بمطابقته مع ملخّص <bdi lang="en">JUnit</bdi> موقّع وملفّ يختاره المراجع.</p>
+      <div class="actions"><a class="button primary" href="#try">افتح العرض في المتصفّح</a><a class="button" href="#verify">اقرأ خطوات سطر الأوامر</a></div><dl class="proof-rail"><div><dt>الادعاء</dt><dd>لا يعرض تقرير الاختبار الاصطناعي أي إخفاقات.</dd></div><div><dt>الملخّص الموقّع</dt><dd>ملخّص اختبارات JUnit</dd></div><div><dt>الملف المختار</dt><dd>ملف الإصدار الذي يختاره المراجع</dd></div></dl><p>أنت تقرّر ما إذا كانت الأدلة تسند الصياغة.</p></div><div><figure class="stage"><svg viewBox="0 0 540 380" role="img" aria-labelledby="scene-title"><title id="scene-title">يستقر شريط الادعاء بجوار مسار الأدلة.</title><path class="guide" d="M42 64h38m-19-19v38m411 235h38m-19-19v38M105 301h337M105 77h337"/><path fill="var(--primary)" d="M96 102h199v12H108v135H96zm345 42h12v119H161v-12h280z"/><g class="slug"><rect x="132" y="134" width="187" height="94" fill="var(--primary)"/><text x="152" y="172" fill="var(--paper)" font-size="24">شريط الادعاء</text><path d="M152 193h108" stroke="var(--paper)" stroke-width="3"/></g><path class="guide" d="M344 136h78m-78 42h78m-78 42h78"/><g stroke="var(--accent)" stroke-width="6"><path class="tick a" d="M345 139v-11"/><path class="tick b" d="M345 181v-11"/><path class="tick c" d="M345 223v-11"/></g><text x="106" y="327" fill="var(--ink)" font-size="18">ورقة مراجعة توضيحية</text></svg></figure><button type="button" class="hero-replay" hidden>أعد عرض الرسم</button></div>
+  </header>
+  <div class="content">
+<section id="try" aria-labelledby="try-title"><h2 id="try-title">تعديل الادعاء يغيّر النتيجة</h2><p>عيّنة في المتصفّح · النتائج المتوقّعة</p><p>اختر عيّنة، ثم راجع قيمها والنتيجة المتوقّعة.</p><div class="controls" id="sample-controls" hidden><button type="button" data-sample="0" aria-pressed="false">الادعاء الأصلي</button><button type="button" data-sample="1" aria-pressed="true">الادعاء المعدّل</button></div><pre lang="en" id="claim">The synthetic test report shows <mark>complete coverage</mark>.</pre><p>ملخّص JUnit الموقّع · الملف المختار</p><div class="pair"><div><strong>بصمة العيّنة في البيان الموقّع</strong><p><code>ff19a4b6159fd2da3693cefb1765d786bcd65776bf4ea5a62fca543d1c6928a0</code></p></div><div><strong>البصمة المحسوبة مسبقًا للادعاء المختار</strong><p><code id="candidate">1b35af33bf169087e2b2ace0128630eb32cede389670cee0dd8bbb3e98f60fe4</code></p></div></div><p id="fixture-status" role="status"><bdi dir="ltr">TAMPERED / CLAIM_DIGEST_MISMATCH</bdi> · تغيّر الادعاء، وظلّ الملخّص الموقّع والملف المختار ثابتين. راجع ما إذا كان الملخّص يسند الصياغة.</p><noscript><p>النتيجة المتوقّعة للادعاء الأصلي · <bdi dir="ltr">VERIFIED</bdi> · بصمة الادعاء تطابق البصمة في البيان الموقّع.</p></noscript><p>يعرض المتصفّح بصمات العيّنات المحسوبة مسبقًا والنتائج المتوقّعة. شغّل أداة سطر الأوامر للتحقّق من الادعاء الموقّع بالمفتاح المقدّم.</p><details><summary>ما نطاق نتيجة VERIFIED؟</summary><p>التوقيع بالمفتاح المقدّم ونص الادعاء ومحتوى الملف وسياسة الملخّص.</p><details class="scope-key"><summary>من يقرّر الثقة بالمفتاح؟</summary><p><code>Ed25519</code> · المفتاح العام المقدّم</p><pre dir="ltr" lang="en">-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEA/ccmSefrwvbLLuTANntJq/MpOap4LneSBj6CcdX/Kqo=
+-----END PUBLIC KEY-----</pre><div class="review-scope"><div><strong>نطاق أداة التحقّق</strong><p>التوقيع والادعاء والملف وسياسة الملخّص.</p></div><div><strong>ما يراجعه المستخدم</strong><p>موثوقية الموقّع · مصدر التقرير · مدى إسناد الدليل للصياغة</p></div></div></details></details><section class="practice"><h3>قائمة المراجعة</h3><fieldset id="review-checks"><legend>عناصر المراجعة</legend><label><input type="checkbox"> موثوقية الموقّع</label><label><input type="checkbox"> مصدر التقرير</label><label><input type="checkbox"> مدى إسناد الدليل للصياغة</label></fieldset><div id="practice-controls" hidden><p>يحفظ زر الحفظ اختياراتك في القائمة. تبقى تفاصيل التدريب في هذه الصفحة إلى أن تصدّرها.</p><label>ادعاء خيالي<input id="practice-name" maxlength="120" dir="auto"></label><label>دليل تدريبي <select id="practice-a"><option>JUnit</option><option>ملف إصدار</option></select></label><label><input id="practice-details" type="checkbox"> أدرج تفاصيل التدريب</label><h4>معاينة البطاقة النصّية</h4><pre id="practice-preview" dir="auto"></pre><div class="controls"><button type="button" id="practice-save">احفظ على هذا الجهاز</button><button type="button" id="practice-delete">احذف قائمة المراجعة المحفوظة</button><button type="button" id="practice-export">نزّل البطاقة النصّية</button></div><p id="practice-status" role="status"></p></div><script>(function practiceClient(config) {
+  const byId = id => document.getElementById(id);
+  const key = (config.proof ? 'attestwright' : 'mirroredrelease')+'-review-v5';
+  const checks = [...byId('review-checks').querySelectorAll('input')];
+  const controls = byId('practice-controls');
+  const preview = byId('practice-preview');
+  const status = byId('practice-status');
+  const get = id => byId('practice-'+id);
+  let revision = 0;
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(saved)) checks.forEach((box,i)=> { box.checked = saved[i] === true; });
+  } catch {}
+  async function describe(value) {
+    const bytes = new TextEncoder().encode(value);
+    try {
+      const digest = await crypto.subtle.digest('SHA-256',bytes);
+      return bytes.length+' '+config.bytes+' · '+Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
+    } catch {
+      return bytes.length+' '+config.bytes+' · '+config.unavailable;
+    }
+  }
+  async function render() {
+    const latest = ++revision;
+    const lines = [config.label,...checks.map((box,i)=>(box.checked?'[x] ':'[ ] ')+config.fields[i])];
+    get('export').disabled = true;
+    if (get('details').checked) {
+      lines.push(get('name').value);
+      if (config.proof) lines.push(get('a').value);
+      else lines.push(...await Promise.all([describe(get('a').value),describe(get('b').value)]));
+    }
+    if (latest !== revision) return;
+    preview.textContent = lines.join('\n');
+    get('export').disabled = false;
+  }
+  controls.addEventListener('input',render);
+  checks.forEach(box=>box.addEventListener('change',render));
+  get('save').addEventListener('click',()=>{
+    try {
+      localStorage.setItem(key,JSON.stringify(checks.map(box=>box.checked)));
+      status.textContent = config.saved;
+    } catch { status.textContent = config.error; }
+  });
+  get('delete').addEventListener('click',()=>{
+    try {
+      localStorage.removeItem(key);
+      checks.forEach(box=>{ box.checked = false; });
+      render();
+      status.textContent = config.deleted;
+    } catch { status.textContent = config.error; }
+  });
+  get('export').addEventListener('click',()=>{
+    const url = URL.createObjectURL(new Blob([preview.textContent],{type:'text/plain;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'practice-card.txt';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  controls.hidden = false;
+  render();
+})({"proof":true,"label":"عيّنة تدريبية","fields":["موثوقية الموقّع","مصدر التقرير","مدى إسناد الدليل للصياغة"],"saved":"حُفظت القائمة.","deleted":"حُذفت القائمة المحفوظة.","error":"التخزين المحلي غير متاح.","bytes":"بايتات UTF-8","unavailable":"بصمة SHA-256 غير متاحة في سياق المتصفّح هذا."});</script></section><script>(function labClient(config) {
+  const byId = id => document.getElementById(id);
+  const controls = byId('sample-controls');
+  const choices = [...controls.querySelectorAll('button')];
+  const candidate = byId('candidate');
+  const answer = byId('answer');
+  let current = 1;
+  function render(index) {
+    current = index;
+    choices.forEach((button,i) => button.setAttribute('aria-pressed', i === index));
+    candidate.textContent = config.digests[index];
+    if (config.proof) {
+      const field = document.createElement(index ? 'mark' : 'span');
+      field.textContent = index ? 'complete coverage' : 'no failures';
+      byId('claim').replaceChildren('The synthetic test report shows ',field,'.');
+    } else {
+      byId('digest-row').toggleAttribute('data-difference',Boolean(index));
+      if (index) candidate.append(' · ',config.different);
+      answer.textContent = '';
+    }
+    const result = document.createElement('bdi');
+    result.dir = 'ltr';
+    result.textContent = config.verdicts[index];
+    byId('fixture-status').replaceChildren(result,' · '+config.notes[index]);
+  }
+  choices.forEach((button,i) => button.addEventListener('click',() => render(i)));
+  document.querySelectorAll('[data-guess]').forEach(button => button.addEventListener('click',() => {
+    answer.textContent = current ? config.answer : config.showDrift;
+  }));
+  render(0);
+  controls.hidden = false;
+})({"proof":true,"digests":["ff19a4b6159fd2da3693cefb1765d786bcd65776bf4ea5a62fca543d1c6928a0","1b35af33bf169087e2b2ace0128630eb32cede389670cee0dd8bbb3e98f60fe4"],"verdicts":["VERIFIED","TAMPERED / CLAIM_DIGEST_MISMATCH"],"notes":["بصمة الادعاء تطابق البصمة في البيان الموقّع.","تغيّر الادعاء، وظلّ الملخّص الموقّع والملف المختار ثابتين. راجع ما إذا كان الملخّص يسند الصياغة."],"answer":"الاختلاف في بصمة SHA-256. قد يتساوى الحجم رغم اختلاف المحتوى.","showDrift":"اختر الاختلاف لمقارنة الملف المعدّل.","different":"مختلفتان"});</script></section>
+<section id="strategy" aria-labelledby="strategy-title">
+<h2 id="strategy-title">دور الأداة في مراجعة الإصدار</h2>
+<div class="strategy-grid">
+<article><h3>لمن صُمّمت الأداة؟</h3><p>لمراجعي الإصدارات الذين يتلقّون ملخّصات اختبار موقّعة ويختارون ملف الإصدار المطلوب فحصه. مدى ملاءمتها لهذه الفئة غير مثبت (UNPROVEN).</p></article>
+<article><h3>مشكلة المراجعة</h3><p>قد يتغيّر نص الادعاء بعد توقيع الدليل. يحتاج المراجع إلى معرفة ما إذا كان النص الحالي والملف المختار لا يزالان يطابقان الدليل.</p></article>
+<article><h3>متى تُستخدم؟</h3><p>قبل الاعتماد على ادعاء ربما عُدّل بعد التوقيع. مدى إلحاح الحاجة في السوق غير مثبت (UNPROVEN).</p></article>
+<article><h3>مقارنةً بالمراجعة اليدوية</h3><p>تجمع الأداة فحص التوقيع والارتباط بالدليل وسياسة الملخّص في نتيجة واحدة. ويظل تقدير موثوقية الموقّع ومصدر التقرير ومدى إسناد الملخّص للصياغة من مسؤولية المراجع.</p></article>
+<article><h3>حدود النتيجة</h3><p>اجتياز سياسة الملخّص لا يثبت التغطية أو تنفيذ الاختبارات أو موثوقية الموقّع. سلوك الأداة والبيئة المضيفة غير مثبت (UNPROVEN).</p></article>
+<article><h3>كيف تعمل الأداة؟</h3><p>3 خطوات</p><ol><li>استخلص ملخّص الاختبارات واربطه بالادعاء المحدّد وملف الإصدار المختار.</li><li>اطلب توقيع البيان من جهة خارجية، ثم ضمّن الغلاف الموقّع في نسخة من مستند Markdown.</li><li>تحقّق من التوقيع بالمفتاح المقدّم، ومن ارتباط الدليل بالمدخلات، ومن سياسة الملخّص.</li></ol></article>
+</div>
+<div><h3>أسئلة شائعة</h3><details><summary>هل يتحقّق التضمين من التوقيع؟</summary><p>يفحص التضمين بنية الغلاف والبيان وارتباطه بالادعاء. يتحقّق أمر verify من التوقيع باستخدام المفتاح العام المقدّم.</p></details><details><summary>هل تعني VERIFIED أن صياغة الادعاء مبرّرة؟</summary><p>يقرّر المراجع ما إذا كان الملخّص الموقّع يسند الادعاء.</p></details></div>
+</section>
+<section id="blue-ocean" lang="ar" dir="rtl" aria-labelledby="bo-attestwright-heading">
+  <style>
+#blue-ocean {
+  --bo-ink: var(--blue-ocean-ink, CanvasText);
+  --bo-line: color-mix(in srgb, var(--bo-ink) 65%, transparent);
+  --bo-tint: color-mix(in srgb, var(--accent, #8067d9) 10%, Canvas);
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  color: var(--bo-ink);
+  background: var(--blue-ocean-surface, Canvas);
+  text-align: start;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+#blue-ocean :is(h2, h3, h4, p, figure, dl) { margin: 0; }
+#blue-ocean h3 { margin-block: 1.5rem .65rem; }
+#blue-ocean .bo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+}
+#blue-ocean .bo-card {
+  padding: 1rem;
+  border: 1px solid var(--bo-line);
+  border-inline-start: .25rem solid var(--accent, #8067d9);
+  border-radius: .65rem;
+  background: var(--bo-tint);
+}
+#blue-ocean .bo-card ul { margin: .5rem 0 0; padding-inline-start: 1.25rem; }
+#blue-ocean svg { display: block; inline-size: 100%; max-inline-size: 45rem; margin-block: .65rem; }
+#blue-ocean .bo-axis { stroke: var(--bo-line); }
+#blue-ocean .bo-label { fill: currentColor; font: 15px system-ui, sans-serif; }
+#blue-ocean .bo-series {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#blue-ocean .bo-primary { stroke-width: 3.5; }
+#blue-ocean .bo-dash { stroke-dasharray: 9 6; }
+#blue-ocean .bo-dot { stroke-dasharray: 1 6; }
+#blue-ocean .bo-key { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; list-style: none; padding: 0; }
+#blue-ocean .bo-key li { display: flex; align-items: center; gap: .45rem; }
+#blue-ocean .bo-key-sample { inline-size: 2rem; flex: none; border-block-start: 3px solid currentColor; }
+#blue-ocean .bo-key-sample.bo-dash { border-block-start-style: dashed; }
+#blue-ocean .bo-key-sample.bo-dot { border-block-start-style: dotted; }
+#blue-ocean .bo-factors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .25rem 1.75rem; padding-inline-start: 1.75rem; }
+#blue-ocean table { border-collapse: collapse; inline-size: 100%; table-layout: fixed; }
+#blue-ocean caption { text-align: start; padding-block: .65rem; }
+#blue-ocean :is(th, td) { border: 1px solid var(--bo-line); padding: .4rem; text-align: start; vertical-align: top; }
+#blue-ocean summary { cursor: pointer; }
+#blue-ocean dt { font-weight: 700; }
+#blue-ocean dd { margin: 0 0 .55rem; }
+#blue-ocean .bo-note { margin-block-start: .6rem; }
+</style>
+  <header >
+    <h2 id="bo-attestwright-heading">استراتيجية المحيط الأزرق</h2>
+    <p><strong>المجال الذي نسعى إلى فتحه.</strong> صُمّم AttestWright لمراجعي الإصدارات الذين يحتاجون إلى التحقق من ادعاء محدّد بالاستناد إلى ملخّص JUnit موقّع وملف إصدار يختارونه.</p>
+    <p class="bo-note">لا تزال فعالية التحقّق والتشغيل داخل التطبيق المضيف للمهارة غير مثبتتَين.</p>
+  </header>
+  <h3>الإجراءات الأربعة</h3>
+  <div class="bo-grid">
+    <div class="bo-card">
+      <h4>الاستبعاد</h4>
+      <ul>
+        <li>اترك تقدير موثوقية الموقّع ومصدر التقرير للمراجع.</li>
+        <li>استبعد المدخلات الخام من الردّ الافتراضي للمهارة.</li>
+      </ul>
+    </div>
+    <div class="bo-card">
+      <h4>التقليص</h4>
+      <ul>
+        <li>احصر كل طلب تحقّق في ادعاء واحد محدّد بعلامة.</li>
+        <li>اختصر مخرجات المراجعة في الحالة والسبب والملخّص المتاح.</li>
+      </ul>
+    </div>
+    <div class="bo-card">
+      <h4>التعزيز</h4>
+      <ul>
+        <li>تحقّق من التوقيع بالمفتاح العام المقدّم عند تنفيذ أمر التحقّق.</li>
+        <li>افحص نص الادعاء ومحتوى ملف الإصدار المحدّد وسياسة الملخّص معًا.</li>
+      </ul>
+    </div>
+    <div class="bo-card">
+      <h4>الابتكار</h4>
+      <ul>
+        <li>اربط غلاف الدليل بمعرّف الادعاء المحدّد وبصمته عند التضمين.</li>
+        <li>قدّم نتيجة منظّمة بصيغة JSON عند طلب التحقّق صراحةً عبر المهارة.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 id="bo-attestwright-canvas">منحنيات القيمة</h3>
+  <figure aria-labelledby="bo-attestwright-canvas">
+    <figcaption>UNPROVEN — هذه الدرجات تقدير غير مثبت من الفريق لمدى تركيز كل نهج على العامل ضمن سير العمل الموضّح. الصفر يعني أن العامل خارج نطاق التركيز، و٤ يعني أنه في صلبه.</figcaption>
+    <svg viewBox="0 0 616 213" aria-hidden="true" focusable="false">
+      <line class="bo-axis" x1="48" x2="568" y1="172" y2="172"/><text class="bo-label" x="591" y="177" text-anchor="middle">٠</text>
+      <line class="bo-axis" x1="48" x2="568" y1="137" y2="137"/><text class="bo-label" x="591" y="142" text-anchor="middle">١</text>
+      <line class="bo-axis" x1="48" x2="568" y1="102" y2="102"/><text class="bo-label" x="591" y="107" text-anchor="middle">٢</text>
+      <line class="bo-axis" x1="48" x2="568" y1="67" y2="67"/><text class="bo-label" x="591" y="72" text-anchor="middle">٣</text>
+      <line class="bo-axis" x1="48" x2="568" y1="32" y2="32"/><text class="bo-label" x="591" y="37" text-anchor="middle">٤</text>
+      <polyline class="bo-series bo-dot" points="568,137 464,137 360,32 256,67 152,32 48,32"/>
+      <polyline class="bo-series bo-dash" points="568,137 464,137 360,32 256,67 152,32 48,102"/>
+      <polyline class="bo-series bo-primary" points="568,32 464,32 360,32 256,32 152,172 48,172"/>
+      <text class="bo-label" x="568" y="200" text-anchor="middle">١</text>
+      <text class="bo-label" x="464" y="200" text-anchor="middle">٢</text>
+      <text class="bo-label" x="360" y="200" text-anchor="middle">٣</text>
+      <text class="bo-label" x="256" y="200" text-anchor="middle">٤</text>
+      <text class="bo-label" x="152" y="200" text-anchor="middle">٥</text>
+      <text class="bo-label" x="48" y="200" text-anchor="middle">٦</text>
+    </svg>
+    <ul class="bo-key" aria-hidden="true">
+      <li><span class="bo-key-sample bo-primary"></span><bdi>AttestWright</bdi></li>
+      <li><span class="bo-key-sample bo-dash"></span><bdi>إثباتات Sigstore Cosign</bdi></li>
+      <li><span class="bo-key-sample bo-dot"></span><bdi>إثباتات ملفات الإصدار من GitHub</bdi></li>
+    </ul>
+    <ol class="bo-factors" aria-hidden="true" style="list-style-type: arabic-indic">
+      <li>الربط بادعاء محدّد</li>
+      <li>مراجعة ملخّص JUnit الموقّع</li>
+      <li>التحقّق من محتوى الملف بالبايت</li>
+      <li>التحقّق بمواد محلّية</li>
+      <li>سير عمل عام للإثباتات</li>
+      <li>إثبات منشأ البناء ضمن CI</li>
+    </ol>
+    <details>
+      <summary>عرض درجات المقارنة في جدول</summary>
+      <table>
+        <caption>درجات تقديرية غير مثبتة من ٠ إلى ٤</caption>
+        <thead><tr><th scope="col">عامل المقارنة</th><th scope="col"><bdi>AttestWright</bdi></th><th scope="col"><bdi>إثباتات Sigstore Cosign</bdi></th><th scope="col"><bdi>إثباتات ملفات الإصدار من GitHub</bdi></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">١. الربط بادعاء محدّد</th><td>٤</td><td>١</td><td>١</td></tr>
+          <tr><th scope="row">٢. مراجعة ملخّص JUnit الموقّع</th><td>٤</td><td>١</td><td>١</td></tr>
+          <tr><th scope="row">٣. التحقّق من محتوى الملف بالبايت</th><td>٤</td><td>٤</td><td>٤</td></tr>
+          <tr><th scope="row">٤. التحقّق بمواد محلّية</th><td>٤</td><td>٣</td><td>٣</td></tr>
+          <tr><th scope="row">٥. سير عمل عام للإثباتات</th><td>٠</td><td>٤</td><td>٤</td></tr>
+          <tr><th scope="row">٦. إثبات منشأ البناء ضمن CI</th><td>٠</td><td>٢</td><td>٤</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </figure>
+  <h3>اختبارات الاستراتيجية الثلاثة</h3>
+  <dl>
+    <dt>التركيز</dt>
+    <dd>ادعاء إصدار واحد محدّد والأدلة المقدّمة بشأنه.</dd>
+    <dt>التمايز</dt>
+    <dd>راجع نص الادعاء وملف الإصدار المحدّد وملخّص الاختبارات الموقّع في عملية تحقّق واحدة.</dd>
+    <dt>عبارة موجزة وجذّابة</dt>
+    <dd>تحقّق من الادعاء بالرجوع إلى ملخّص الاختبارات الموقّع والملف الذي بين يديك.</dd>
+  </dl>
+  <p class="bo-note"><strong>لمن لا يناسب هذا النهج.</strong> تحتاج الفرق التي تريد تقييم موثوقية الموقّع أو كفاية الأدلة لإسناد صياغة الادعاء إلى مراجعة منفصلة.</p>
+</section>
+
+    <section id="demo" class="demo" aria-labelledby="demo-title">
+      <h2 id="demo-title">النتائج الاصطناعية المتوقّعة</h2>
+      <dl class="results">
+        <div><dt>الادعاء الاصطناعي الأصلي</dt><dd><bdi dir="ltr"><code>VERIFIED</code></bdi> · رمز الخروج <bdi>0</bdi></dd></div>
+        <div><dt>بعد تعديل الادعاء</dt><dd><bdi dir="ltr"><code>TAMPERED / CLAIM_DIGEST_MISMATCH</code></bdi> · رمز الخروج <bdi>1</bdi></dd></div>
+      </dl>
+      <p>لم تُثبت بعد مخرجات أداة سطر الأوامر أو مدة العرض أو التحزيم أو التوافق مع البيئة المضيفة للمهارة (<bdi><strong>UNPROVEN</strong></bdi>).</p>
+      <details>
+        <summary>اعرض أوامر العرض التجريبي</summary>
+        <p>من المجلّد الجذر للمنتج، استبدل <bdi><code>EXE</code></bdi> بالمسار المطلق لملفّ <bdi>OpenSSL</bdi> تنفيذي محلي موثوق يقع خارج مجلّد بيانات العرض. على <bdi>Windows</bdi>، استخدم <bdi dir="ltr"><code>py -3 -I</code></bdi> بدلًا من <bdi dir="ltr"><code>python3 -I</code></bdi>. أضف <bdi dir="ltr"><code>--format json</code></bdi> للحصول على نتيجة منظّمة.</p>
+        <pre dir="ltr" lang="en"><code>python3 -I skills/attestwright/scripts/attestwright.py demo --openssl "EXE"
+python3 -I skills/attestwright/scripts/attestwright.py demo --openssl "EXE" --stage tampered</code></pre>
+      </details>
+    </section>
+    <section id="verify" class="guide">
+      <h2>التحقّق من ادعاء</h2>
+      <div>
+        <p>استخدم المهارة عند طلبها صراحةً.</p>
+        <pre dir="ltr" lang="en"><code>Use $attestwright to verify this claim.</code></pre>
+        <p>تستهدف أداة سطر الأوامر <bdi dir="ltr">Python 3.11+</bdi> وتستخدم ملفّ <bdi>OpenSSL</bdi> تنفيذيًا محليًا يُوفَّر على نحو منفصل للتحقّق بتقنية <bdi>Ed25519</bdi>.</p>
+        <ol><li><strong>الجمع</strong> — استخرج ملخّص <bdi>JUnit</bdi> واربط البصمتين الرقميتين للادعاء والملفّ.</li><li><strong>الإدراج</strong> — أدرج مغلّفًا موقّعًا خارجيًا في نسخة بصيغة <bdi>Markdown</bdi>.</li><li><strong>التحقّق</strong> — افحص توقيع <bdi>Ed25519</bdi> والارتباطات وسياسة الملخّص.</li></ol>
+        <p>يفحص أمر <bdi><code>embed</code></bdi> بنية مغلّف <bdi>DSSE</bdi> ومخطّط البيان وارتباطه بمعرّف الادعاء وبصمته الرقمية. يتحقّق أمر <bdi><code>verify</code></bdi> من التوقيع باستخدام المفتاح العام المقدَّم.</p>
+        <p>تشمل نتيجة <bdi><code>VERIFIED</code></bdi> التوقيع وفق المفتاح المقدَّم، ونصّ الادعاء، وبايتات الملفّ المختار، وسياسة الملخّص. ويقدّر المراجع مدى موثوقية الموقّع ومصدر التقرير وما إذا كانت الأدلة تسند صياغة الادعاء.</p>
+      </div>
+    </section>
+    <section id="limits" class="guide">
+      <h2>ما لم يُثبت بعد</h2>
+      <div>
+        <p><bdi><strong>UNPROVEN</strong></bdi> — أداة سطر الأوامر، وقابلية التشغيل البيني، ووسائل حماية نظام الملفات، والتوافق مع المنصّات.</p>
+        <p><bdi><strong>UNPROVEN</strong></bdi> — العرض الاصطناعي، والتحزيم، والتثبيت في البيئة المضيفة.</p>
+        <p>لم يُثبت بعد توافق بيئة التشغيل، ولا سلوك التشغيل والبيئة المضيفة، ولا التحقّق من البداية إلى النهاية (<bdi><strong>UNPROVEN</strong></bdi>).</p>
+        <p>ترخيص <bdi>Apache-2.0</bdi> · الإصدار v0.1.0</p>
+      </div>
+    </section>
+
+
+</div>
+</main>
+
+<footer class="site-footer"><p>ترخيص Apache-2.0 · الإصدار v0.1.0</p><div class="links"></div><small>جزء من OmniMesh</small></footer>
+
+
+<script>(function sceneClient() {
+  const stage = document.querySelector('.stage');
+  const replay = document.querySelector('.hero-replay');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const settle = () => stage.classList.remove('playing');
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry])=>{ if (!entry.isIntersecting) settle(); }).observe(stage);
+  }
+  replay.hidden = false;
+  replay.addEventListener('click',()=>{
+    settle();
+    if (reduced.matches || document.hidden) return;
+    void stage.offsetWidth;
+    stage.classList.add('playing');
+  });
+  document.addEventListener('visibilitychange',()=>{ if (document.hidden) settle(); });
+  reduced.addEventListener('change',settle);
+})();(function launchClient() {
+  document.querySelectorAll('[data-launch-url]').forEach(link=>{
+    const url = link.dataset.launchUrl;
+    if (!url.includes('OWNER-'+'PLACEHOLDER')) {
+      link.href = url;
+      link.hidden = false;
+    }
+  });
+  const install = document.getElementById('launch-install');
+  if (install && !install.dataset.command.includes('<'+'owner'+'>')) {
+    install.querySelector('code').textContent = install.dataset.command;
+    install.hidden = false;
+  }
+})();</script></body>
+</html>
