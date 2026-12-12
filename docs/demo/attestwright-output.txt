@@ -1,4 +1,4 @@
-UNPROVEN: Expected synthetic CLI output. No CLI output was captured.
+Expected synthetic CLI output. Run both README demo commands to compare.
 
 Intact stage, expected exit 0
 Synthetic demo | VERIFIED VERIFIED (claim demo-test)

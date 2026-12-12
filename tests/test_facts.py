@@ -49,7 +49,7 @@ class ScaffoldMetadataTests(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         output = (ROOT / "docs" / "demo" / "attestwright-output.txt").read_text(encoding="utf-8")
         for record in (readme, output):
-            for token in ("UNPROVEN", "VERIFIED", "TAMPERED", "CLAIM_DIGEST_MISMATCH",
+            for token in ("Expected", "VERIFIED", "TAMPERED", "CLAIM_DIGEST_MISMATCH",
                           "exit 0", "exit 1"):
                 self.assertIn(token, record)
         self.assertEqual(output.count("Synthetic demo | "), 2)

@@ -1,6 +1,6 @@
 # AttestWright v1 input and output format
 
-Runtime conformance and interoperability are **UNPROVEN**. The Python 3.11+ entry point is `skills/attestwright/scripts/attestwright.py`, invoked with `python3 -I` or `py -3 -I` on Windows.
+Use `python3 -I skills/attestwright/scripts/attestwright.py` or `py -3 -I` on Windows. The bundled demo uses a fixed signed envelope. For external interoperability, embed and verify a synthetic claim signed by your own signer.
 
 ~~~text
 --version

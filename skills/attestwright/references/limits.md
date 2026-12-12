@@ -1,6 +1,6 @@
 # AttestWright v1 limits
 
-Enforcement and platform coverage are **UNPROVEN**. All sizes below are byte counts unless specified.
+The unit suite includes parser, filesystem and verifier policy cases. Run `python -I -W error -m unittest discover -s tests` on the target filesystem. Sizes below are in bytes unless specified.
 
 | Item | Inclusive maximum |
 | --- | ---: |
@@ -28,9 +28,9 @@ Bound all input and output, including base64 before decoding and the full Markdo
 
 Use a user-controlled local data root with no concurrent untrusted writers. Use one resolver for caller-selected paths. Accept slash-separated relative components. Reject empty components, dot and parent segments, backslashes, colons, control characters, Windows-forbidden characters, trailing spaces or dots, and Windows reserved device names including extension forms. Reject absolute, drive, UNC, device and alternate-stream paths, symlinks, junctions and all reparse points along the walk. Check containment, regular-file type, opened identity, and a link count of exactly one before using a file. Fail closed when required checks are unavailable. Create destinations exclusively and clean up a partial destination only when it still belongs to the current operation. Portable filesystem checks leave residual races under concurrent directory or file replacement.
 
-Collection and verification hash artifacts in bounded chunks. Execution under a 128 MiB process limit remains **UNPROVEN**.
+Artifact hashing reads bounded chunks. CI configures no 128 MiB process limit. To measure peak usage, run `collect` and `verify` against a synthetic 64 MiB artifact under that limit.
 
-Where directory-relative opens are available, exclusive creation uses a checked parent directory descriptor. On Windows and other platforms without that support, pathname-based creation can briefly create an outside file during a concurrent parent swap, and cleanup depends on the leaf identity remaining reachable. Containment under concurrent replacement remains **UNPROVEN**. The requirement to exclude concurrent untrusted writers applies on all platforms.
+Where directory-relative opens are available, exclusive creation uses a checked parent directory descriptor. With pathname-based creation, including on Windows, a concurrent parent swap can create an outside file and prevent cleanup if the leaf becomes unreachable. Use a workspace without concurrent untrusted writers.
 
 ## Verifier boundary
 
@@ -42,4 +42,4 @@ Invoke the executable directly without a shell. Use a private working directory 
 
 VERIFIED covers the signature under the supplied public key, the claim body and ID, the selected artifact digest, and the summary policy. The reviewer judges signer trust, report provenance, execution, coverage, and whether the evidence supports the wording.
 
-**UNPROVEN:** verifier interoperability and external signing, platform and host execution, host handling of untrusted content, filesystem and parser controls including native Windows junction behavior, verifier timeout behavior, denied-network behavior including the verifier process, packaging, demo output and timing, and name clearance. Public distribution is subject to the owner gates in the portfolio state.
+CI selects a real OpenSSL verifier on Linux. Check a different verifier or native filesystem with both Quick Start stages and the unit suite. For egress, run both stages with network access denied to Python and OpenSSL. For host handling and timing, invoke both stages on synthetic data in the installed host and record the result and elapsed time.

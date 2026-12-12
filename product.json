@@ -17,8 +17,8 @@
     {"title": "Verify", "detail": "Check the Ed25519 signature, bindings, and summary policy."}
   ],
   "limits": [
-    "UNPROVEN: CLI, interoperability, filesystem protections, and platform compatibility.",
-    "UNPROVEN: synthetic demo, packaging, and host installation.",
+    "Run the unit suite and synthetic demo on the target filesystem with a local Ed25519 OpenSSL verifier.",
+    "Check host discovery by invoking both synthetic stages after installing the skill.",
     "The reviewer remains responsible for signer trust, report provenance, and claim wording."
   ]
 }
