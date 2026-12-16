@@ -10,6 +10,30 @@ SKILL = ROOT / "skills" / "attestwright"
 
 
 class ScaffoldMetadataTests(unittest.TestCase):
+    def test_skill_documents_verifier_protocol(self):
+        text = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        for token in ("pkeyutl -verify -rawin", "positive probe requires exit 0",
+                      "negative probe requires exit 1", "Signature Verification Failure",
+                      "Verification Failure", "Signature Mismatch"):
+            self.assertIn(token, text)
+
+    def test_demo_commands_resolve_openssl_in_both_languages_and_skill(self):
+        arabic = (ROOT / "docs/README.ar.md.in").read_text(encoding="utf-8")
+        english = (ROOT / "README.md").read_text(encoding="utf-8")
+        skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        for text in (english, arabic, skill):
+            self.assertIn('OPENSSL_PATH="$(command -v openssl)"', text)
+            self.assertEqual(text.count('demo --openssl "$OPENSSL_PATH"'), 2)
+            self.assertIn("--stage tampered", text)
+            self.assertNotIn("--openssl EXE", text)
+        for line in english.splitlines():
+            if line.startswith("python3 -I "):
+                self.assertIn(line, arabic.splitlines())
+        for token in ("VERIFIED", "TAMPERED", "CLAIM_DIGEST_MISMATCH", "خروج 0", "خروج 1",
+                      "السبعة", "tools/build.py --check", "tools/build.py --dist",
+                      "dist/attestwright-skill.zip", "dist/SHA256SUMS"):
+            self.assertIn(token, arabic)
+
     def test_version_and_explicit_invocation_agree(self):
         manifest = json.loads((ROOT / "product.json").read_text(encoding="utf-8"))
         skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")

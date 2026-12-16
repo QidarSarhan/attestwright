@@ -110,8 +110,8 @@ class FileBoundaryTests(unittest.TestCase):
         self.assertFalse((self.root / "new").exists())
         self.assertEqual(self.source.read_bytes(), b"a\r\n\xff")
 
-    def test_cleanup_preserves_replacement_at_destination(self):
-        target = self.root / "new"
+    def test_cleanup_preserves_replacement_at_staging_path(self):
+        target = self.root / ".attestwright-fixed"
         real_close = os.close
 
         def replace_after_close(fd):
@@ -120,11 +120,29 @@ class FileBoundaryTests(unittest.TestCase):
                 target.rename(self.root / "original")
                 target.write_bytes(b"replacement")
 
-        with mock.patch.object(aw.os, "write", return_value=0):
+        with mock.patch.object(aw.secrets, "token_hex", return_value="fixed"), mock.patch.object(
+                aw.os, "write", return_value=0):
             with mock.patch.object(aw.os, "close", side_effect=replace_after_close):
                 with self.assertRaisesRegex(aw.FileBoundaryError, "safely remove"):
                     aw.write_new(self.root, "new", b"x", 1)
         self.assertEqual(target.read_bytes(), b"replacement")
+
+    def test_partial_bytes_are_private_and_competing_output_wins(self):
+        target = self.root / "new"
+        write = os.write
+
+        def compete(fd, data):
+            written = write(fd, data[:1])
+            if len(data) == 3:
+                self.assertFalse(target.exists())
+                target.write_bytes(b"other writer")
+            return written
+
+        with mock.patch.object(aw.os, "write", side_effect=compete):
+            with self.assertRaises(aw.FileBoundaryError):
+                aw.write_new(self.root, "new", b"abc", 3)
+        self.assertEqual(target.read_bytes(), b"other writer")
+        self.assertEqual(list(self.root.glob(".attestwright-*")), [])
 
     def test_read_rejects_different_opened_file_before_reading(self):
         alternate = self.root / "alternate"
@@ -191,10 +209,35 @@ class FileBoundaryTests(unittest.TestCase):
             with self.assertRaises(aw.FileBoundaryError):
                 aw.read_bounded(self.root, "input", 4)
         with mock.patch.object(aw.os, "read", return_value=b""):
-            self.assertEqual(aw.read_bounded(self.root, "input", 4), b"")
+            with self.assertRaisesRegex(aw.FileBoundaryError, "changed"):
+                aw.read_bounded(self.root, "input", 4)
         with mock.patch.object(aw, "bytearray", side_effect=MemoryError, create=True):
             with self.assertRaises(aw.FileBoundaryError):
                 aw.read_bounded(self.root, "input", 4)
+
+    def test_digest_rejects_short_read_even_if_metadata_is_unchanged(self):
+        with mock.patch.object(aw.os, "read", side_effect=[b"a", b""]):
+            with self.assertRaisesRegex(aw.FileBoundaryError, "changed"):
+                aw._artifact_digest(self.root, "input")
+
+    def test_same_size_edit_before_eof_invalidates_digest(self):
+        read = os.read
+
+        def edit(fd, size):
+            chunk = read(fd, size)
+            if chunk:
+                self.source.write_bytes(b"edit")
+                os.utime(self.source, (1000000000, 1000000000))
+            return chunk
+
+        with mock.patch.object(aw.os, "read", side_effect=edit):
+            with self.assertRaisesRegex(aw.FileBoundaryError, "changed"):
+                aw._artifact_digest(self.root, "input")
+
+    def test_digest_rechecks_ancestors_at_eof(self):
+        with mock.patch.object(aw, "_ancestor_identities", side_effect=[[1], [1], [2]]):
+            with self.assertRaisesRegex(aw.FileBoundaryError, "changed"):
+                aw._artifact_digest(self.root, "input")
 
     def test_artifact_digest_streams_without_a_payload_buffer(self):
         data = b"x" * 65_536 + b"tail"

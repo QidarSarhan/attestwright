@@ -1,4 +1,4 @@
-"""AttestWright runtime. CLI commands are reserved for later build runs."""
+"""AttestWright command-line runtime."""
 
 import argparse
 import base64
@@ -8,13 +8,14 @@ import json
 import os
 from pathlib import Path
 import re
+import secrets
 import stat
 import subprocess
 import sys
 import tempfile
 import threading
 import time
-from typing import NamedTuple
+from typing import NamedTuple, Optional
 import xml.etree.ElementTree as ET
 
 VERSION = "0.1.0"
@@ -41,7 +42,7 @@ _SHA256 = re.compile(r"[0-9a-f]{64}")
 _OUTCOME_FIELDS = {"passed", "failed", "errors", "skipped"}
 _COUNT_FIELDS = _OUTCOME_FIELDS | {"total"}
 _MARKER = re.compile(rf"<!-- (/?ATTEST(?:-EVIDENCE)?): ({_ID_PATTERN}) -->")
-_MARKER_CANDIDATE = re.compile(r"<!--\s*+(?:/\s*+)?ATTEST\b", re.ASCII)
+_MARKER_CANDIDATE = re.compile(r"<!--\s*(?:/\s*)?ATTEST\b", re.ASCII)
 _FENCE = re.compile(r" {0,3}(`{3,}|~{3,})(.*)")
 _XML_DECLARATION = re.compile(r"^<\?xml[ \t\r\n]+(.*?)\?>", re.DOTALL)
 _XML_ENCODING = re.compile(r"""\bencoding\s*=\s*(['"])([^'"]+)\1""")
@@ -64,6 +65,10 @@ _OPEN_FLAGS = (
 
 class FileBoundaryError(ValueError):
     """A bounded diagnostic for a rejected file operation."""
+
+
+class InputLimitError(FileBoundaryError):
+    """A selected file exceeded its byte ceiling."""
 
 
 class CollectionError(ValueError):
@@ -100,7 +105,7 @@ class Claim(NamedTuple):
 
     body: bytes
     close_line: int
-    envelope: bytes | None
+    envelope: Optional[bytes]
 
 
 def _relative_parts(relative):
@@ -145,7 +150,7 @@ def _resolve_path(root, relative):
     if ".." in root.parts or root.drive.startswith(("\\", "/")):
         raise FileBoundaryError("Invalid data root.")
     target = root.joinpath(*parts)
-    if not target.is_relative_to(root):
+    if root not in target.parents:
         raise FileBoundaryError("Path is outside the data root.")
     for directory in reversed(target.parents):
         _check_type(directory.lstat(), stat.S_ISDIR)
@@ -160,11 +165,18 @@ def _regular_identity(info, *, opened=False):
 
 
 def _check_open_file(target, fd, expected):
+    opened = os.fstat(fd)
+    named = target.lstat()
     if (
-        _regular_identity(os.fstat(fd), opened=True) != expected
-        or _regular_identity(target.lstat()) != expected
+        _regular_identity(opened, opened=True) != expected
+        or _regular_identity(named) != expected
     ):
         raise FileBoundaryError("File identity changed.")
+    return opened, named
+
+
+def _revision(info):
+    return info.st_size, info.st_mtime_ns, info.st_ctime_ns
 
 
 def _ancestor_identities(target):
@@ -194,10 +206,12 @@ def _read_bounded(root, relative, limit, *, hash_only):
         info = target.lstat()
         identity = _regular_identity(info)
         if info.st_size > limit:
-            raise FileBoundaryError("Input exceeds byte limit.")
+            raise InputLimitError("Input exceeds byte limit.")
         fd = os.open(target, os.O_RDONLY | _OPEN_FLAGS)
         try:
-            _check_open_file(target, fd, identity)
+            opened, named = _check_open_file(target, fd, identity)
+            if _revision(named) != _revision(info) or opened.st_size != info.st_size:
+                raise FileBoundaryError("Input changed while opening.")
             if _ancestor_identities(target) != before_ancestors:
                 raise FileBoundaryError("Unsafe file or directory.")
             capacity = info.st_size
@@ -209,14 +223,19 @@ def _read_bounded(root, relative, limit, *, hash_only):
             while offset <= limit:
                 chunk = os.read(fd, min(65_536, limit + 1 - offset))
                 if not chunk:
+                    final, current = _check_open_file(target, fd, identity)
+                    if (offset != capacity or _revision(final) != _revision(opened)
+                            or _revision(current) != _revision(info)
+                            or _ancestor_identities(target) != before_ancestors):
+                        raise FileBoundaryError("Input changed while reading.")
                     if hash_only:
                         return digest.hexdigest()
                     view.release()
-                    if offset != capacity:
-                        del data[offset:]
                     return data
+                if offset + len(chunk) > limit:
+                    raise InputLimitError("Input exceeds byte limit.")
                 if offset + len(chunk) > capacity:
-                    raise FileBoundaryError("Input exceeds byte limit.")
+                    raise FileBoundaryError("Input changed while reading.")
                 if hash_only:
                     digest.update(chunk)
                 else:
@@ -233,7 +252,7 @@ def _read_bounded(root, relative, limit, *, hash_only):
 
 _PIN_OUTPUT_PARENT = (
     hasattr(os, "O_DIRECTORY") and hasattr(os, "O_NOFOLLOW")
-    and {os.open, os.stat, os.unlink} <= os.supports_dir_fd
+    and {os.open, os.stat, os.unlink, os.link} <= os.supports_dir_fd
 )
 
 
@@ -256,20 +275,25 @@ def write_new(root, relative, data, limit):
         remaining = memoryview(data)
         target = _resolve_path(root, relative)
         before_ancestors = _ancestor_identities(target)
-        destination = target
+        staging = target.with_name(".attestwright-" + secrets.token_hex(16))
+        destination = staging
+        publish = target
+        link_options = {}
         if _PIN_OUTPUT_PARENT:
             parent_fd = os.open(target.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
             parent = os.fstat(parent_fd)
             _check_type(parent, stat.S_ISDIR, opened=True)
             if (parent.st_dev, parent.st_ino) != before_ancestors[-1]:
                 raise FileBoundaryError("Unsafe file or directory.")
-            destination = target.name
+            destination = staging.name
+            publish = target.name
+            link_options = {"src_dir_fd": parent_fd, "dst_dir_fd": parent_fd}
             dir_options = {"dir_fd": parent_fd}
         fd = os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL | _OPEN_FLAGS,
                      0o600, **dir_options)
         try:
             identity = _regular_identity(os.fstat(fd), opened=True)
-            _check_open_file(target, fd, identity)
+            _check_open_file(staging, fd, identity)
             if _ancestor_identities(target) != before_ancestors:
                 raise FileBoundaryError("Unsafe file or directory.")
             while remaining:
@@ -277,11 +301,19 @@ def write_new(root, relative, data, limit):
                 if written <= 0:
                     raise FileBoundaryError("Could not complete output write.")
                 remaining = remaining[written:]
-            _check_open_file(target, fd, identity)
+            _check_open_file(staging, fd, identity)
             if _ancestor_identities(target) != before_ancestors:
                 raise FileBoundaryError("Unsafe file or directory.")
         finally:
             os.close(fd)
+        if (_ancestor_identities(target) != before_ancestors
+                or _regular_identity(staging.lstat()) != identity):
+            raise FileBoundaryError("Unsafe output staging path.")
+        # replace() would overwrite a competing creator. Link the complete
+        # file exclusively, then drop its private name before returning.
+        os.link(destination, publish, **link_options)
+        identity = None
+        os.unlink(destination, **dir_options)
     except (OSError, FileBoundaryError, MemoryError) as error:
         if identity is not None:
             try:
@@ -716,8 +748,8 @@ def _verifier_path(openssl, root):
     resolved_root = Path(root).resolve(strict=True)
     resolved = executable.resolve(strict=True)
     if (
-        executable.is_relative_to(resolved_root)
-        or resolved.is_relative_to(resolved_root)
+        executable == resolved_root or resolved_root in executable.parents
+        or resolved == resolved_root or resolved_root in resolved.parents
         or resolved.anchor.startswith(("\\\\", "//"))
         or (os.name == "nt" and resolved.suffix.lower() != ".exe")
         or not resolved.is_file()
@@ -881,6 +913,7 @@ def verify(root, claims_file, claim_id, artifact, pubkey, openssl):
             VerifierError, StatementError) as error:
         reasons = {
             FileBoundaryError: "INVALID_INPUT",
+            InputLimitError: "INPUT_BYTE_LIMIT_EXCEEDED",
             MarkdownError: "INVALID_MARKDOWN",
             EnvelopeError: "INVALID_ENVELOPE",
             PublicKeyError: "INVALID_PUBLIC_KEY",
@@ -995,6 +1028,9 @@ def main(argv=None):
             )
         else:
             embed(args.root, args.claims_file, args.claim_id, args.bundle, args.out)
+    except InputLimitError:
+        print("attestwright: Input exceeds byte limit.", file=sys.stderr)
+        return 2
     except (FileBoundaryError, CollectionError, EnvelopeError, StatementError,
             EmbeddingError, MemoryError):
         print(f"attestwright: {args.command} rejected the input or destination.", file=sys.stderr)

@@ -94,6 +94,17 @@ class CliTests(unittest.TestCase):
             )),
         })
 
+    def test_oversize_claims_report_byte_limit_and_exit_two(self):
+        (self.root / "large.md").write_bytes(b"x" * 1048577)
+        result = self.verify("large.md", "--format", "json")
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(json.loads(result.stdout)["reason"], "INPUT_BYTE_LIMIT_EXCEEDED")
+        result = self.cli("embed", "--root", str(self.root), "--claims", "large.md",
+                          "--claim-id", "demo-test", "--bundle", "bundle.dsse", "--out", "out")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("byte limit", result.stderr)
+        self.assertFalse((self.root / "out").exists())
+
     def test_traversal_error_keeps_structured_result(self):
         result = self.verify("../outside.md", "--format", "json")
         self.assertEqual(result.returncode, 2)

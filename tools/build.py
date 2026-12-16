@@ -57,6 +57,10 @@ def require_type(path, info, expected):
         raise BuildError(f"unusable file identity for {path.name}")
 
 
+def revision(info):
+    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
 def read_source(relative):
     # All path components come from the build's fixed file list.
     path = ROOT
@@ -66,6 +70,8 @@ def read_source(relative):
     path /= relative.name
     before = path.lstat()
     require_type(path, before, stat.S_IFREG)
+    if before.st_size > MAX_SOURCE_BYTES:
+        raise BuildError(f"{relative.as_posix()} exceeds {MAX_SOURCE_BYTES} bytes")
     with path.open("rb") as source:
         opened = os.fstat(source.fileno())
         require_type(path, opened, stat.S_IFREG)
@@ -74,6 +80,13 @@ def read_source(relative):
         ):
             raise BuildError(f"file changed while opening {relative.as_posix()}")
         data = source.read(MAX_SOURCE_BYTES + 1)
+        final = os.fstat(source.fileno())
+        current = path.lstat()
+        require_type(path, final, stat.S_IFREG)
+        require_type(path, current, stat.S_IFREG)
+        if (len(data) != before.st_size or revision(opened) != revision(final)
+                or revision(before) != revision(current)):
+            raise BuildError(f"file changed while reading {relative.as_posix()}")
     if not data or len(data) > MAX_SOURCE_BYTES:
         raise BuildError(f"invalid size for {relative.as_posix()}")
     if re.search(rb"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----", data):
@@ -196,6 +209,23 @@ def validate_metadata(files):
     _validate_demo(files)
 
 
+def generate_arabic_readme():
+    data = read_source(Path("docs/README.ar.md.in"))
+    target = ROOT / "README.ar.md"
+    try:
+        existing = target.lstat()
+    except FileNotFoundError:
+        pass
+    else:
+        require_type(target, existing, stat.S_IFREG)
+        if read_source(Path(target.name)) == data:
+            return
+    with tempfile.TemporaryDirectory(dir=ROOT) as temporary:
+        staged = Path(temporary) / target.name
+        staged.write_bytes(data)
+        os.replace(staged, target)
+
+
 def build_dist(files):
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w") as archive:
@@ -208,25 +238,60 @@ def build_dist(files):
     payload = buffer.getvalue()
     sums = f"{hashlib.sha256(payload).hexdigest()}  {BUNDLE}\n".encode("ascii")
 
-    dist = ROOT / "dist"
-    dist.mkdir(exist_ok=True)
-    require_type(dist, dist.lstat(), stat.S_IFDIR)
-    outputs = {BUNDLE: payload, "SHA256SUMS": sums}
-    for name in outputs:
-        target = dist / name
-        try:
-            existing = target.lstat()
-        except FileNotFoundError:
-            continue
-        require_type(target, existing, stat.S_IFREG)
+    publish_dist({BUNDLE: payload, "SHA256SUMS": sums})
 
-    # Stage both files before publishing. Publish the checksum last.
-    with tempfile.TemporaryDirectory(prefix=".build-", dir=dist) as temporary:
-        staging = Path(temporary)
+
+def publish_dist(outputs):
+    # One writer owns both renames. Never recursively delete a user's dist.
+    dist = ROOT / "dist"
+    lock = ROOT / ".attestwright-build"
+    try:
+        lock.mkdir(mode=0o700)
+    except FileExistsError:
+        raise BuildError("publication busy or interrupted, inspect .attestwright-build")
+    previous = lock / "previous"
+    staging = lock / "next"
+    try:
+        try:
+            existing = dist.lstat()
+        except FileNotFoundError:
+            existing = None
+        if existing is not None:
+            require_type(dist, existing, stat.S_IFDIR)
+            with os.scandir(dist) as entries:
+                for entry in entries:
+                    if entry.name not in outputs:
+                        raise BuildError("dist contains unrelated files")
+                    target = Path(entry.path)
+                    require_type(target, target.lstat(), stat.S_IFREG)
+        staging.mkdir()
         for name, data in outputs.items():
             (staging / name).write_bytes(data)
-        for name in outputs:
-            (staging / name).replace(dist / name)
+        if existing is not None:
+            os.replace(dist, previous)
+        try:
+            if existing is not None:
+                moved = previous.lstat()
+                require_type(previous, moved, stat.S_IFDIR)
+                if not os.path.samestat(existing, moved):
+                    raise BuildError("dist changed during publication")
+            os.replace(staging, dist)
+        except BaseException:
+            if existing is not None:
+                os.replace(previous, dist)
+            raise
+        if existing is not None:
+            for name in outputs:
+                (previous / name).unlink(missing_ok=True)
+            previous.rmdir()
+    finally:
+        if staging.exists():
+            for name in outputs:
+                (staging / name).unlink(missing_ok=True)
+            staging.rmdir()
+        # Keep the backup and lock for manual recovery if rollback failed.
+        if not os.path.lexists(previous):
+            lock.rmdir()
 
 
 def main(argv=None):
@@ -234,11 +299,11 @@ def main(argv=None):
     parser.add_argument("--check", action="store_true", help="check package sources without writing")
     parser.add_argument("--dist", action="store_true", help="validate and write the release bundle")
     args = parser.parse_args(argv)
-    if not (args.check or args.dist):
-        parser.error("specify --check or --dist")
     try:
         files = {name: read_source(SKILL / name) for name in SKILL_FILES}
         validate_metadata(files)
+        if args.dist or not args.check:
+            generate_arabic_readme()
         if args.dist:
             build_dist(files)
     except BuildError as error:

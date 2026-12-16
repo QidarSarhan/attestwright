@@ -63,7 +63,7 @@ A JSON result is one UTF-8 object with exactly `schema_version` (integer 1), `cl
 | TAMPERED | 1 | SIGNATURE_MISMATCH, CLAIM_ID_MISMATCH, CLAIM_DIGEST_MISMATCH, ARTIFACT_DIGEST_MISMATCH |
 | MISSING | 1 | CLAIM_MISSING, EVIDENCE_MISSING |
 | POLICY_DENIED | 1 | SUMMARY_POLICY_FAILED |
-| ERROR | 2 | INVALID_INPUT, INVALID_MARKDOWN, INVALID_ENVELOPE, INVALID_STATEMENT, INVALID_PUBLIC_KEY, VERIFIER_ERROR |
+| ERROR | 2 | INVALID_INPUT, INPUT_BYTE_LIMIT_EXCEEDED, INVALID_MARKDOWN, INVALID_ENVELOPE, INVALID_STATEMENT, INVALID_PUBLIC_KEY, VERIFIER_ERROR |
 
 Check signature and statement schema before disclosing the summary. Then check claim ID, claim digest, artifact digest, and policy in that order. Policy requires at least one passed case and zero failures and errors. Skips remain visible. The default for verify and demo is text with the same status and reason. Skill verification always uses JSON. Post-parse verification errors retain the structured result, with any bounded diagnostic on stderr. Usage errors may precede result generation. Successful collect and embed exit 0 with a new output file and keep stdout free of logs.
 

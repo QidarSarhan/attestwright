@@ -28,7 +28,9 @@ Bound all input and output, including base64 before decoding and the full Markdo
 
 Use a user-controlled local data root with no concurrent untrusted writers. Use one resolver for caller-selected paths. Accept slash-separated relative components. Reject empty components, dot and parent segments, backslashes, colons, control characters, Windows-forbidden characters, trailing spaces or dots, and Windows reserved device names including extension forms. Reject absolute, drive, UNC, device and alternate-stream paths, symlinks, junctions and all reparse points along the walk. Check containment, regular-file type, opened identity, and a link count of exactly one before using a file. Fail closed when required checks are unavailable. Create destinations exclusively and clean up a partial destination only when it still belongs to the current operation. Portable filesystem checks leave residual races under concurrent directory or file replacement.
 
-Artifact hashing reads bounded chunks. CI configures no 128 MiB process limit. To measure peak usage, run `collect` and `verify` against a synthetic 64 MiB artifact under that limit.
+Artifact hashing reads bounded chunks. At EOF the reader checks the byte count, file and ancestor identities, size and timestamps. These checks cannot detect every edit on filesystems with coarse timestamps. CI configures no 128 MiB process limit. To measure peak usage, run `collect` and `verify` against a synthetic 64 MiB artifact under that limit.
+
+Output creation requires hard links. The writer stages a private file beside the destination, links the completed file to the unused destination name, then removes the staging name. If linking is unavailable, creation fails with exit 2.
 
 Where directory-relative opens are available, exclusive creation uses a checked parent directory descriptor. With pathname-based creation, including on Windows, a concurrent parent swap can create an outside file and prevent cleanup if the leaf becomes unreachable. Use a workspace without concurrent untrusted writers.
 

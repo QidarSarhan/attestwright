@@ -2,6 +2,7 @@
 
 import base64
 import hashlib
+import importlib.util
 import io
 import json
 import os
@@ -11,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 
 
@@ -34,9 +36,104 @@ class BuildTests(unittest.TestCase):
             "__pycache__", "*.pyc",
         ))
         (self.root / "tools").mkdir()
-        for file in ("product.json", "CHANGELOG.md", "tools/build.py"):
+        (self.root / "docs").mkdir()
+        for file in ("product.json", "CHANGELOG.md", "tools/build.py", "docs/README.ar.md.in"):
             shutil.copyfile(ROOT / file, self.root / file)
         self.dist = self.root / "dist"
+
+    def builder(self):
+        spec = importlib.util.spec_from_file_location("builder", self.root / "tools/build.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_publish_failure_restores_previous_pair(self):
+        original = self.build()
+        checksum = (self.dist / "SHA256SUMS").read_bytes()
+        builder = self.builder()
+        replace = os.replace
+
+        def fail_install(source, target):
+            if Path(source).name == "next":
+                self.assertFalse(self.dist.exists())
+                self.assertEqual((Path(source) / BUNDLE).read_bytes(), b"new")
+                self.assertEqual((Path(source) / "SHA256SUMS").read_bytes(), b"new sum")
+                raise OSError("interrupted publication")
+            return replace(source, target)
+
+        with mock.patch.object(builder.os, "replace", side_effect=fail_install):
+            with self.assertRaisesRegex(OSError, "interrupted publication"):
+                builder.publish_dist({BUNDLE: b"new", "SHA256SUMS": b"new sum"})
+        self.assertEqual((self.dist / BUNDLE).read_bytes(), original)
+        self.assertEqual((self.dist / "SHA256SUMS").read_bytes(), checksum)
+        self.assertFalse((self.root / ".attestwright-build").exists())
+
+    def test_directory_swap_never_cleans_an_outside_target(self):
+        self.dist.mkdir()
+        outside = self.workspace / "outside"
+        outside.mkdir()
+        (outside / BUNDLE).write_bytes(b"keep")
+        link = self.root / "replacement"
+        try:
+            link.symlink_to(outside, target_is_directory=True)
+        except (NotImplementedError, OSError) as error:
+            self.skipTest(f"directory links unavailable ({type(error).__name__})")
+        builder = self.builder()
+        replace = os.replace
+
+        def swap(source, target):
+            if source == self.dist:
+                self.dist.rename(self.root / "original")
+                link.rename(self.dist)
+            return replace(source, target)
+
+        with mock.patch.object(builder.os, "replace", side_effect=swap):
+            with self.assertRaises(builder.BuildError):
+                builder.publish_dist({BUNDLE: b"new", "SHA256SUMS": b"new sum"})
+        self.assertEqual((outside / BUNDLE).read_bytes(), b"keep")
+        self.assertFalse((outside / "SHA256SUMS").exists())
+
+    def test_publish_refuses_competing_writer_and_unrelated_data(self):
+        lock = self.root / ".attestwright-build"
+        lock.mkdir()
+        self.assertEqual(self.run_build("--dist").returncode, 1)
+        self.assertFalse(self.dist.exists())
+        lock.rmdir()
+        self.dist.mkdir()
+        sentinel = self.dist / "other"
+        sentinel.write_bytes(b"keep")
+        self.assertEqual(self.run_build("--dist").returncode, 1)
+        self.assertEqual(sentinel.read_bytes(), b"keep")
+
+    def test_oversize_source_reports_limit(self):
+        (self.root / "product.json").write_bytes(b"x" * 2097153)
+        result = self.run_build("--check")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("exceeds 2097152 bytes", result.stderr)
+
+    def test_source_change_at_eof_is_rejected(self):
+        builder = self.builder()
+        source = self.root / "product.json"
+        original = os.fstat
+        calls = []
+
+        def change_on_second_stat(fd):
+            calls.append(fd)
+            if len(calls) == 2:
+                os.utime(source, (1000000000, 1000000000))
+            return original(fd)
+
+        with mock.patch.object(builder.os, "fstat", side_effect=change_on_second_stat):
+            with self.assertRaisesRegex(builder.BuildError, "changed while reading"):
+                builder.read_source(Path("product.json"))
+
+    def test_default_build_generates_arabic_readme_and_check_is_read_only(self):
+        target = self.root / "README.ar.md"
+        self.assertEqual(self.run_build("--check").returncode, 0)
+        self.assertFalse(target.exists())
+        result = self.run_build()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(target.read_bytes(), (self.root / "docs/README.ar.md.in").read_bytes())
 
     def run_build(self, *args):
         return subprocess.run(

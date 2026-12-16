@@ -66,6 +66,20 @@ class VerificationTests(unittest.TestCase):
     def assert_result(self, result, status, reason):
         self.assertEqual((result["status"], result["reason"]), (status, reason))
 
+    def test_changed_artifact_cannot_verify_even_when_read_bytes_match(self):
+        self.write_claim(self.payload())
+        read = os.read
+
+        def touch_after_read(fd, size):
+            chunk = read(fd, size)
+            if chunk == self.artifact:
+                os.utime(self.root / "artifact", (1000000000, 1000000000))
+            return chunk
+
+        with patch.object(aw, "_verify_signature", return_value=True), patch.object(
+                aw.os, "read", side_effect=touch_after_read):
+            self.assert_result(self.verify(), "ERROR", "INVALID_INPUT")
+
     def test_verified_preserves_skips_and_ignores_key_id(self):
         payload = self.payload()
         self.write_claim(payload, keyid="arbitrary")
