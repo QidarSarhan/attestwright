@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="AttestWright checks the signature and digests, then presents findings for human review" font-family="Georgia,serif" fill="#302231">
+<style>.slug{animation:align 7s ease-in-out infinite}@keyframes align{50%{transform:translateX(10px)}}@media (prefers-reduced-motion: reduce){.slug{animation:none}}</style>
+<rect width="1200" height="420" fill="#fff7ec"/>
+<text x="58" y="76" font-size="39" font-weight="bold">AttestWright</text><text x="1140" y="75" text-anchor="end" font-style="italic" font-size="24">Release proof sheet</text>
+<path stroke="#684951" stroke-width="2" d="M58 103H1142M58 368H1142M34 129h48m-24-24v48m1058 190h48m-24-24v48"/>
+<g fill="#682344"><path class="slug" d="M85 159h127v55H85z"/><path d="M473 144h88v9h-79v46h-9zm124 31v54h-88v-9h79v-45zM866 153h149v6H866zm0 30h118v6H866zm0 30h88v6h-88z"/></g>
+<path stroke="#824018" fill="none" stroke-width="3" d="M228 162h55m-55 24h55m-55 24h55m43-24h85l-15-13m15 13-15 13M511 186h51m157 0h85l-15-13m15 13-15 13"/>
+<g font-size="29" font-weight="bold"><text x="83" y="278">Claim and artifact</text><text x="471" y="278">Check evidence</text><text x="864" y="278">Review findings</text></g>
+<g font-family="Segoe UI,Arial,sans-serif" font-size="21" fill="#682344"><text x="83" y="325">Signed test summary</text><text x="471" y="325">Signature and digests</text><text x="864" y="325">Assess the wording</text></g></svg>

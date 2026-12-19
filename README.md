@@ -1,5 +1,7 @@
 # AttestWright
 
+<p align="center"><img src="docs/banner.svg" alt="AttestWright places a release claim beside signed test evidence."></p>
+
 **Status** · v0.1.0, first public release.
 
 AttestWright v0.1.0 is a tool that checks a marked release claim against a signed JUnit summary and a reviewer-selected artifact. The CLI targets Python 3.11+ and uses a separately supplied local OpenSSL executable for Ed25519 verification.
@@ -19,6 +21,8 @@ Expected results are `VERIFIED` with exit 0 for the original synthetic claim and
 `VERIFIED` covers the signature under the supplied key, the claim body, the selected artifact bytes, and the summary policy. The reviewer judges signer trust, report provenance, and whether the evidence supports the claim wording. [CLI and input format](skills/attestwright/references/input-format.md) · [Limits](skills/attestwright/references/limits.md)
 
 The `embed` command checks DSSE framing, statement schema, and claim ID and digest binding. It does not verify the signature. The `verify` command checks the signature using the supplied public key.
+
+<p align="center"><img src="docs/flow.svg" alt="Check the signature and digests for the supplied claim, summary, and artifact, then review whether the evidence supports the wording."></p>
 
 Apache-2.0 licensed.
 

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="AttestWright sets a release claim beside signed test evidence" fill="#302231" font-family="Georgia,Times New Roman,serif">
+<defs>
+<linearGradient id="paper" x2=".85" y2="1"><stop stop-color="#fffffa"/><stop offset="1" stop-color="#f5e6d3"/></linearGradient>
+<linearGradient id="ink" x2=".3" y2="1"><stop stop-color="#85365d"/><stop offset="1" stop-color="#551636"/></linearGradient>
+<style>.slug{animation:register 7s cubic-bezier(.2,.72,.22,1) infinite}@keyframes register{15%,85%{transform:none}45%,55%{transform:translate(-10px,-6px)}}@media (prefers-reduced-motion: reduce){.slug{animation:none}}</style>
+</defs>
+<rect width="1280" height="640" fill="#fff7ec"/>
+<path stroke="#684951" d="M84 82h1112M84 558h1112"/>
+<g transform="translate(83 137) scale(2.5)"><path fill="#682344" d="M3 4h19v4H7v10H3zm26 10v14H10v-4h15V14z"/><path fill="#824018" d="M10 11h12v10H10z"/></g>
+<text x="187" y="187" font-size="23" font-style="italic" fill="#824018">Release evidence</text>
+<text x="82" y="341" font-size="88" font-weight="bold" letter-spacing="-4">AttestWright</text>
+<text x="88" y="412" font-size="33">Set the claim beside the evidence.</text>
+<g transform="translate(748 138) rotate(-4 209 182)">
+<path fill="#302231" opacity=".13" d="M22 22h418v367H22z"/><path fill="#d8bfad" d="M9 9h418v367H9z"/>
+<path fill="url(#paper)" stroke="#684951" d="M0 0h418v367H0z"/>
+<path stroke="#684951" fill="none" stroke-width="2" d="M-16 27h48m-5-43v48m359 308h48m-43-5v48M46 69h326M46 298h326"/>
+<path fill="#682344" d="M39 93h191v12H51v94H39zM379 163v109H188v-12h179v-97z"/>
+<g class="slug"><path fill="#391127" d="M71 135h178l9 9v98H80l-9-9z"/><path fill="url(#ink)" d="M71 135h178v98H71z"/><text x="93" y="189" font-size="37" fill="#fff7ec">Claim</text><path stroke="#fff7ec" stroke-width="3" d="M94 208h117"/></g>
+<path stroke="#824018" stroke-width="3" d="M277 146h68m-68 36h68m-68 36h68m-65-84v23m0 13v23m0 13v23"/>
+<text x="46" y="337" font-size="20" font-style="italic">Signed summary</text><text x="372" y="337" text-anchor="end" font-size="20">Artifact</text>
+</g></svg>

@@ -1,5 +1,7 @@
 # AttestWright
 
+<p align="center"><img src="docs/banner.svg" alt="AttestWright banner"></p>
+
 الإصدار العام الأول v0.1.0 مرخّص بموجب Apache-2.0. تقارن الأداة ادعاءً محددًا في ملاحظات الإصدار بملخص JUnit موقّع وملف يختاره المراجع.
 
 ## تجربة سريعة
