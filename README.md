@@ -4,6 +4,14 @@
 
 **Status** · v0.1.0, first public release.
 
+## Quick install
+
+```bash
+npx skills add QidarSarhan/attestwright
+```
+
+[![skills.sh](https://skills.sh/b/QidarSarhan/attestwright)](https://skills.sh/QidarSarhan/attestwright)
+
 AttestWright v0.1.0 is a tool that checks a marked release claim against a signed JUnit summary and a reviewer-selected artifact. The CLI targets Python 3.11+ and uses a separately supplied local OpenSSL executable for Ed25519 verification.
 
 ## Quick Start
