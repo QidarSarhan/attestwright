@@ -76,7 +76,7 @@ fieldset label,.practice label{display:block;padding:.35rem 0}input,select,texta
     timer = setInterval(tick,150);
   }
   function load(focus) {
-    form.reset();
+    $('game-form').reset();
     $('progress').textContent = (index+1)+' / '+cfg.rounds.length;
     if (cfg.proof) {
       const round = cfg.rounds[index];
