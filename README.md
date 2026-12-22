@@ -4,6 +4,8 @@
 
 **Status** · v0.1.0, first public release.
 
+**Does the release note match what was tested?** AttestWright checks one marked claim against a signed JUnit summary and the exact artifact you select, then returns a result such as `VERIFIED` or `TAMPERED`. Whether to trust the signer is still your call.
+
 ## Quick install
 
 ```bash
